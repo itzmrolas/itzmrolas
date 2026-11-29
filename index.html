@@ -5,31 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>itzmrolas</title>
 <meta name="description" content="itzmrolas - editor, content creator and artist.">
-<meta name="theme-color" content="#24221e">
+<meta name="theme-color" content="#000000">
 
-<!-- Website Icon (Favicon) -->
 <link rel="icon" type="image/png" href="favicon.png">
 
-<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fonts.css">
 
 <style>
 :root {
-    --ground: #1f1d19;
-    --sheet: #2d2923;
-    --card: #35302a;
-    --card-hover: #3e382f;
-    --line: #4b443a;
-    --line-soft: #3d372f;
-    --text: #ebe1cc;
-    --muted: #b0a58e;
-    --paper: #e9dfca;
-    --amber: #e3ab5e;
-    --amber-bg: #3b3225;
-    --blue: #8eb4c8;
-    --blue-bg: #2c353a;
-    --red: #d0867a;
-    --grain: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .88 0 0 0 0 .8 .12 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --bg-body: #000000;
+    --bg-container: #0a0a0a;
+    --bg-surface: #121212;
+    --bg-hover: #1c1c1c;
+    --border-subtle: #262626;
+    --border-strong: #404040;
+
+    --text-header: #ffffff;
+    --text-normal: #e5e5e5;
+    --text-muted: #8a8a8a;
+
+    --accent-blue: #3b82f6;
+    --accent-gold: #eab308;
+    --accent-red: #ef4444;
+    --accent-green: #22c55e;
 }
 
 * {
@@ -37,101 +38,79 @@
     padding: 0;
     box-sizing: border-box;
     border-radius: 0 !important;
-    font-weight: 400 !important;
 }
 
 html {
     color-scheme: dark;
-    scrollbar-color: var(--line) var(--ground);
+    scrollbar-color: var(--bg-surface) var(--bg-body);
 }
 
 ::selection {
-    background: var(--amber);
-    color: #24221e;
+    background: #ffffff;
+    color: #000000;
 }
 
 body {
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
-    background-color: var(--ground);
-    background-image: radial-gradient(rgba(235, 228, 209, 0.07) 1px, transparent 0);
-    background-size: 22px 22px;
-    font-family: 'Lora', Georgia, serif;
-    color: var(--text);
-    line-height: 1.6;
+    background-color: var(--bg-body);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-normal);
+    line-height: 1.5;
     display: flex;
     justify-content: center;
-    padding: 56px 16px;
+    padding: 44px 16px;
 }
 
 a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:focus-visible {
-    outline: 1px solid var(--amber);
+    outline: 2px solid #ffffff;
     outline-offset: 2px;
 }
 
-/* ---------- Sheet ---------- */
-.blog-sheet {
-    position: relative;
+/* ---------- Centered Main Container ---------- */
+.main-container {
     width: 100%;
-    max-width: 660px;
-    background: var(--sheet) var(--grain);
-    border: 1px solid var(--line);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-    padding: 44px 36px;
+    max-width: 680px;
+    background: var(--bg-container);
+    border: 1px solid var(--border-subtle);
+    padding: 28px;
     display: flex;
     flex-direction: column;
-    gap: 32px;
-    animation: settle 0.6s ease-out both;
+    gap: 24px;
 }
 
-/* printed inner frame */
-.blog-sheet::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1px solid var(--line-soft);
-    pointer-events: none;
-}
-
-@keyframes settle {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: none; }
-}
-
-/* ---------- Masthead ---------- */
+/* ---------- Header ---------- */
 .profile-header {
     display: flex;
-    justify-content: center;
-    padding: 4px 0 22px;
-    border-bottom: 3px double var(--line);
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
 }
 
 .profile-title {
-    font-family: 'Special Elite', 'Lora', serif;
-    font-size: clamp(2rem, 7vw, 2.7rem);
-    line-height: 1.1;
-    letter-spacing: 0.01em;
-    text-align: center;
-    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-header);
+    letter-spacing: -0.01em;
 }
 
 /* ---------- Hero ---------- */
 .blog-hero {
     display: flex;
-    gap: 24px;
-    align-items: center;
+    gap: 18px;
+    align-items: stretch;
 }
 
 .video-container {
     flex: 2;
     min-width: 0;
-    background: #1a1815;
+    background: #000000;
     aspect-ratio: 16/9;
     display: flex;
-    border: 1px solid var(--line);
-    padding: 6px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--border-subtle);
 }
 
 .video-container iframe {
@@ -140,39 +119,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     border: none;
 }
 
-/* the one memorable thing: a taped-down print */
 .profile-pfp-container {
-    position: relative;
     flex: 1;
-    max-width: 176px;
-    margin-inline: auto;
-    background: var(--paper);
-    padding: 8px 8px 28px;
-    transform: rotate(2.2deg);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
-}
-
-.profile-pfp-container::before {
-    content: "";
-    position: absolute;
-    top: -11px;
-    left: 50%;
-    width: 72px;
-    height: 22px;
-    margin-left: -36px;
-    background: rgba(227, 171, 94, 0.4);
-    transform: rotate(-4deg);
-    clip-path: polygon(0 0, 4% 15%, 0 30%, 4% 45%, 0 60%, 4% 75%, 0 100%,
-                       100% 100%, 96% 75%, 100% 60%, 96% 45%, 100% 30%, 96% 15%, 100% 0);
+    max-width: 184px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .profile-pfp {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border: 0;
 }
 
 /* ---------- Description ---------- */
@@ -180,186 +143,172 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    padding: 20px 22px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-left: 2px solid var(--amber);
+    gap: 18px;
+    padding: 16px 18px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
 }
 
 .profile-description {
-    font-size: 0.98rem;
-    line-height: 1.85;
-    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
 .desc-name {
-    display: block;
-    font-family: 'Special Elite', 'Lora', serif;
     font-size: 1.15rem;
-    letter-spacing: 0.12em;
-    margin-bottom: 2px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--text-header);
 }
 
-.desc-role {
-    display: block;
+.role-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.role-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    background: var(--bg-body);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-normal);
 }
 
 .desc-cta {
-    display: block;
-    font-style: italic;
-    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
 }
 
 .mei-square {
-    width: 76px;
-    height: 95px;
+    width: 72px;
+    height: 88px;
     object-fit: cover;
     flex-shrink: 0;
-    background: var(--paper);
-    padding: 4px;
-    border: 0;
-    transform: rotate(-2.5deg);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-body);
 }
 
 /* ---------- Sections ---------- */
 .section-block {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
 }
 
 .section-label {
-    font-size: 0.95rem;
-    font-style: italic;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.section-label::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
 }
 
 .rows-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
 }
 
 .row-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 18px;
-    background: var(--card);
-    border: 1px solid var(--line);
+    padding: 12px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     text-decoration: none;
-    color: var(--text);
-    font-size: 0.97rem;
-    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    color: var(--text-normal);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.row-item:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+    color: var(--text-header);
 }
 
 .row-left {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
 .row-item svg {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
     fill: currentColor;
-    color: var(--muted);
-    transition: color 0.2s ease;
-}
-
-.row-item:hover {
-    background: var(--card-hover);
-    border-color: var(--amber);
-    box-shadow: inset 2px 0 0 var(--amber);
+    color: var(--text-muted);
+    transition: color 0.15s ease;
 }
 
 .row-item:hover svg {
-    color: var(--amber);
+    color: var(--text-header);
 }
 
 .row-arrow {
     font-size: 0.8rem;
-    color: var(--muted);
-    transition: transform 0.2s ease, color 0.2s ease;
+    color: var(--text-muted);
+    transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .row-item:hover .row-arrow {
-    color: var(--amber);
     transform: translateX(3px);
+    color: var(--text-header);
 }
 
 /* ---------- Projects ---------- */
-.project-row {
-    background: var(--amber-bg);
-}
-
-.project-row:hover {
-    background: #46392a;
-}
-
-.aternos-row {
-    background: var(--blue-bg);
-}
-
-.aternos-row:hover {
-    background: #34414a;
-    border-color: var(--blue);
-    box-shadow: inset 2px 0 0 var(--blue);
-}
-
 .project-icon {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     object-fit: contain;
-    border: 1px solid var(--line);
-    background: var(--sheet);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-body);
+    padding: 3px;
 }
 
 .project-info {
     display: grid;
     grid-template-columns: auto auto;
     justify-content: start;
-    column-gap: 16px;
-    row-gap: 1px;
+    column-gap: 12px;
+    row-gap: 2px;
 }
 
 .project-title {
     grid-column: 1 / -1;
-    font-size: 1rem;
-    color: var(--text);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-header);
 }
 
 .project-date {
-    font-size: 0.8rem;
-    color: var(--amber);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-gold);
 }
 
 .aternos-date {
-    font-size: 0.8rem;
-    color: var(--blue);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-blue);
 }
 
 .project-ended {
-    font-size: 0.8rem;
-    color: var(--red);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-red);
 }
 
-/* ---------- Support ---------- */
+/* ---------- Support & Contact ---------- */
 .donations-accordion {
-    background: var(--card);
-    border: 1px solid var(--line);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     overflow: hidden;
 }
 
@@ -367,26 +316,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 18px;
+    padding: 12px 16px;
     cursor: pointer;
-    font-size: 0.97rem;
-    color: var(--text);
-    transition: background 0.2s ease;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-normal);
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .donations-toggle:hover {
-    background: var(--card-hover);
+    background: var(--bg-hover);
+    color: var(--text-header);
 }
 
 .donations-toggle svg {
-    width: 18px;
-    height: 18px;
+    width: 19px;
+    height: 19px;
     fill: currentColor;
-    color: var(--muted);
+    color: var(--text-muted);
 }
 
 .donations-accordion.active .donations-toggle {
-    border-bottom: 1px dashed var(--line);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg-hover);
 }
 
 .donations-accordion.active .donations-toggle .row-arrow {
@@ -397,51 +349,57 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.25s ease-in-out, padding 0.25s ease-in-out;
-    padding: 0 18px;
+    padding: 0 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+    background: var(--bg-container);
 }
 
 .donations-accordion.active .donations-body {
     max-height: 340px;
-    padding: 16px 18px 18px 18px;
+    padding: 14px 16px 16px;
 }
 
 .nested-donation-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 14px;
-    background: var(--sheet);
-    border: 1px solid var(--line);
+    padding: 10px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     text-decoration: none;
-    color: var(--text);
-    font-size: 0.92rem;
-    transition: border-color 0.2s ease;
+    color: var(--text-normal);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .nested-donation-link svg {
-    color: var(--muted);
+    color: var(--text-muted);
 }
 
 .nested-donation-link:hover {
-    border-color: var(--amber);
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+    color: var(--text-header);
 }
 
 .input-row-box {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 14px 18px;
-    background: var(--card);
-    border: 1px solid var(--line);
+    padding: 12px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
 }
 
 .input-label-row {
-    font-size: 0.82rem;
-    font-style: italic;
-    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -449,48 +407,57 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 
 .input-label-row svg {
     fill: currentColor;
+    color: var(--text-muted);
 }
 
 .input-group {
     display: flex;
     gap: 8px;
+    background: var(--bg-body);
+    padding: 4px;
+    border: 1px solid var(--border-subtle);
 }
 
 .custom-input {
     flex: 1;
     min-width: 0;
-    background: var(--sheet);
-    border: 1px solid var(--line);
-    padding: 9px 12px;
-    color: var(--text);
-    font-family: 'Courier Prime', monospace;
-    font-size: 0.88rem;
+    background: transparent;
+    border: none;
+    padding: 6px 10px;
+    color: var(--text-normal);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    outline: none;
 }
 
 .copy-btn {
-    background: transparent;
-    border: 1px solid var(--amber);
-    color: var(--amber);
-    padding: 0 18px;
-    font-family: 'Lora', Georgia, serif;
-    font-size: 0.88rem;
+    background: #ffffff;
+    border: none;
+    color: #000000;
+    padding: 6px 16px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
-.copy-btn:hover,
+.copy-btn:hover {
+    background: #d4d4d4;
+}
+
 .copy-btn.copied {
-    background: var(--amber);
-    color: #24221e;
+    background: var(--accent-green);
+    color: #ffffff;
 }
 
 /* ---------- Footer ---------- */
 .site-footer {
-    border-top: 3px double var(--line);
-    padding-top: 20px;
-    font-size: 0.84rem;
-    color: var(--muted);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
     display: flex;
     gap: 10px;
     align-items: center;
@@ -499,13 +466,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 }
 
 .site-footer a {
-    color: var(--muted);
+    color: var(--text-muted);
     text-decoration: none;
-    transition: color 0.2s ease;
+    font-weight: 500;
+    transition: color 0.15s ease;
 }
 
 .site-footer a:hover {
-    color: var(--amber);
+    color: var(--text-header);
 }
 
 /* ---------- Small screens ---------- */
@@ -513,16 +481,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     body {
         padding: 16px 8px;
     }
-    .blog-sheet {
-        padding: 30px 18px;
-        gap: 28px;
-    }
-    .blog-sheet::before {
-        inset: 6px;
+    .main-container {
+        padding: 18px 14px;
+        gap: 20px;
     }
     .blog-hero {
         flex-direction: column;
-        gap: 30px;
+        gap: 16px;
     }
     .video-container {
         flex: none;
@@ -531,20 +496,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     .profile-pfp-container {
         flex: none;
         width: 150px;
+        margin-inline: auto;
     }
     .description-row {
-        padding: 18px 16px;
-        gap: 14px;
+        padding: 14px;
+        gap: 12px;
     }
     .mei-square {
-        width: 64px;
-        height: 80px;
+        width: 60px;
+        height: 76px;
     }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .blog-sheet { animation: none; }
-    .row-arrow, .donations-body, .row-item, .copy-btn { transition: none; }
 }
 </style>
 
@@ -552,7 +513,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 
 <body>
 
-<div class="blog-sheet">
+<div class="main-container">
 
     <!-- Header -->
     <div class="profile-header">
@@ -572,8 +533,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     <!-- Description Section -->
     <div class="description-row">
         <div class="profile-description">
-            <span class="desc-name">ＩＴＺＭＲＯＬＡＳ</span>
-            <span class="desc-role">editor / content creator / artist</span>
+            <span class="desc-name">itzmrolas</span>
+            <div class="role-tags">
+                <span class="role-tag">editor</span>
+                <span class="role-tag">content creator</span>
+                <span class="role-tag">artist</span>
+            </div>
             <span class="desc-cta">join the discord and follow</span>
         </div>
         <img src="mei.png" alt="mei" class="mei-square">
@@ -581,7 +546,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 
     <!-- Official Links Section -->
     <div class="section-block">
-        <div class="section-label">Channels & Socials</div>
+        <div class="section-label">Channels &amp; Socials</div>
         <div class="rows-group">
             <a class="row-item" href="https://www.youtube.com/@itzmrolas" target="_blank" rel="noopener noreferrer">
                 <div class="row-left">
@@ -629,7 +594,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     <div class="section-block">
         <div class="section-label">Projects</div>
         <div class="rows-group">
-            <a class="row-item aternos-row" href="https://itzmrolas.eu/aternos" target="_blank" rel="noopener noreferrer">
+            <a class="row-item" href="https://itzmrolas.eu/aternos" target="_blank" rel="noopener noreferrer">
                 <div class="row-left">
                     <img src="aternos.png" alt="Aternos" class="project-icon">
                     <div class="project-info">
@@ -639,7 +604,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
                 </div>
                 <span class="row-arrow">&#x276F;</span>
             </a>
-            <a class="row-item project-row" href="https://itzmrolas.eu/kuzyniakowo" target="_blank" rel="noopener noreferrer">
+            <a class="row-item" href="https://itzmrolas.eu/kuzyniakowo" target="_blank" rel="noopener noreferrer">
                 <div class="row-left">
                     <img src="icon.png" alt="Kuzyniakowo" class="project-icon">
                     <div class="project-info">
@@ -655,13 +620,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 
     <!-- Support & Contact Info Section -->
     <div class="section-block">
-        <div class="section-label">Support & Contact</div>
+        <div class="section-label">Support &amp; Contact</div>
 
         <div class="donations-accordion" id="donationsAccordion">
             <div class="donations-toggle" id="donationsToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="donationsBody">
                 <div class="row-left">
-                    <svg style="width:19px;height:19px;fill:currentColor;" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                    <span>Donations & Support</span>
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span>Donations &amp; Support</span>
                 </div>
                 <span class="row-arrow">&#x276F;</span>
             </div>
@@ -702,7 +667,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     <!-- Footer -->
     <footer class="site-footer">
         <a href="mailto:aleksanderswigost@gmail.com">aleksanderswigost@gmail.com</a>
-        <span>|</span>
+        <span>•</span>
         <a href="https://itzmrolas.eu/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
     </footer>
 
