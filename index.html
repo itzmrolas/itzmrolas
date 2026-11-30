@@ -88,6 +88,23 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     border: 1px solid var(--border-subtle);
 }
 
+.profile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-favicon {
+    width: 28px;
+    height: 28px;
+    display: block;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    padding: 0;
+}
+
 .profile-title {
     font-size: 1.2rem;
     font-weight: 800;
@@ -502,7 +519,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 
     <!-- Header -->
     <div class="profile-header">
-        <h1 class="profile-title">itzmrolas.eu</h1>
+        <div class="profile-brand">
+            <img src="favicon.png" alt="" class="profile-favicon">
+            <h1 class="profile-title">itzmrolas.eu</h1>
+        </div>
     </div>
 
     <!-- Hero Section -->
