@@ -48,6 +48,29 @@ html {
     color: #000000;
 }
 
+/* ---------- No text selection / no dragging ---------- */
+body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+img, svg, a {
+    -webkit-user-drag: none;
+    user-drag: none;
+}
+
+img {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* keep the copy fields working */
+input, .custom-input {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 body {
     min-height: 100vh;
     overflow-x: hidden;
@@ -686,6 +709,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 </div>
 
 <script>
+document.addEventListener("dragstart", (e) => e.preventDefault());
+document.addEventListener("selectstart", (e) => {
+    if (!e.target.closest || !e.target.closest("input")) e.preventDefault();
+});
+
 const donationsAccordion = document.getElementById("donationsAccordion");
 const donationsToggle = document.getElementById("donationsToggle");
 
