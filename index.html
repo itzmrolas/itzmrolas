@@ -700,55 +700,94 @@ html.is-loading #page {
 
 .sk-brand-icon { width: 28px; height: 28px; }
 .sk-brand-text { width: 130px; height: 18px; }
-.sk-name       { width: 110px; height: 18px; }
-.sk-tags       { display: flex; gap: 6px; }
-.sk-tag        { width: 50px; height: 22px; }
-.sk-tag.wide   { width: 100px; }
-.sk-cta        { width: 160px; height: 14px; }
-.sk-pfp        { flex: none; width: 160px; height: 160px; }
-.profile-description .sk-name { width: 150px; height: 26px; }
-.sk-label      { width: 110px; height: 12px; }
+#skeleton .profile-brand { min-height: 28.8px; }
 
+/* description box (heights add up to the real line boxes) */
+.sk-name       { width: 120px; height: 26px; margin: 6.2px 0; }
+.sk-badge      { flex: none; width: 24px; height: 24px; }
+.sk-tags       { display: flex; flex-wrap: wrap; gap: 6px; }
+.sk-tag        { width: 66px; height: 29.6px; }
+.sk-tag.wide   { width: 125px; }
+.sk-cta        { width: 200px; max-width: 100%; height: 16px; margin: 3.4px 0; }
+.sk-pfp        { flex: none; width: 160px; height: 160px; }
+
+/* section labels (real label line box = 17.76px) */
+.sk-label      { width: 110px; height: 12px; margin: 2.88px 0; }
+
+/* link rows (real row = 48.8px) */
 .sk-row {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    min-height: 49px;
-    padding: 12px 16px;
+    height: 48.8px;
+    padding: 0 16px;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
 }
 
-.sk-row.tall   { min-height: 68px; }
+.sk-row-left   { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .sk-icon       { flex: none; width: 19px; height: 19px; }
 .sk-icon.big   { width: 32px; height: 32px; }
-.sk-line       { width: 120px; height: 14px; }
+.sk-line       { width: 60px; height: 14px; }
+.sk-arrow      { flex: none; width: 8px; height: 13px; }
 
-.sk-footer {
-    display: flex;
-    justify-content: center;
-    padding-top: 16px;
-    border-top: 1px solid var(--border-subtle);
+/* project rows (real row = 70.24px, 3px left border like .project-btn) */
+.sk-row.project {
+    height: 70.24px;
+    border-left: 3px solid var(--border-subtle);
 }
 
-.sk-footer .sk { width: 220px; height: 14px; }
+.sk-info       { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sk-title      { height: 16px; margin: 3.76px 0; }
+.sk-meta-row   { display: flex; flex-wrap: wrap; column-gap: 12px; }
+.sk-meta       { height: 11px; margin: 3.86px 0; }
+
+/* support box (uses the real .input-row-box / .input-group so its height matches) */
+.sk-label-row  { display: flex; align-items: center; gap: 6px; height: 17.76px; }
+.sk-label-icon { flex: none; width: 12px; height: 12px; }
+.sk-label-text { width: 120px; height: 10px; }
+
+.sk-input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.85rem;
+}
+
+.sk-input .sk-input-bar {
+    display: inline-block;
+    width: 90px;
+    height: 12px;
+    vertical-align: middle;
+}
+
+.sk-btn {
+    flex: none;
+    min-width: 92px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 16px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: transparent;
+}
+
+/* footer (uses the real .site-footer) */
+.sk-f-mail     { width: 215px; height: 12px; margin: 3.84px 0; }
+.sk-f-dot      { width: 4px; height: 4px; }
+.sk-f-priv     { width: 82px; height: 12px; margin: 3.84px 0; }
 
 /* ===== Page entrance + scroll animation ===== */
-html.js #page {
-    animation: page-in 0.4s ease backwards;
-}
-
 html.js .reveal:not(.in-view) {
     opacity: 0;
 }
 
 .reveal.in-view {
     animation: reveal-up 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) var(--d, 0ms) backwards;
-}
-
-@keyframes page-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
 }
 
 @keyframes reveal-up {
@@ -760,7 +799,6 @@ html.js .reveal:not(.in-view) {
 @media (prefers-reduced-motion: reduce) {
     .sk::after { animation: none; }
     #skeleton { transition: none; }
-    html.js #page,
     .reveal.in-view { animation: none; }
     html.js .reveal:not(.in-view) { opacity: 1; }
     .copy-btn:active { transform: none; }
@@ -795,6 +833,11 @@ html.js .reveal:not(.in-view) {
     .verified-badge { width: 20px; height: 20px; }
     .role-tag { font-size: 0.8rem; }
     .desc-cta { font-size: 0.85rem; }
+    .sk-name  { width: 98px; height: 22px; margin: 4.6px 0; }
+    .sk-badge { width: 20px; height: 20px; }
+    .sk-tag   { width: 58px; height: 27.2px; }
+    .sk-tag.wide { width: 112px; }
+    .sk-cta   { height: 14px; margin: 3.2px 0; }
 }
 </style>
 
@@ -816,7 +859,10 @@ html.js .reveal:not(.in-view) {
 
     <div class="description-row">
         <div class="profile-description">
-            <div class="sk sk-name"></div>
+            <div class="name-row">
+                <div class="sk sk-name"></div>
+                <div class="sk sk-badge"></div>
+            </div>
             <div class="sk-tags">
                 <div class="sk sk-tag"></div>
                 <div class="sk sk-tag wide"></div>
@@ -826,34 +872,67 @@ html.js .reveal:not(.in-view) {
         <div class="sk sk-pfp"></div>
     </div>
 
+    <!-- Channels & Socials: 6 rows -->
     <div class="section-block">
         <div class="sk sk-label"></div>
         <div class="rows-group">
-            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
-            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
-            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
-            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
-            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
+            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:58px"></div></div><div class="sk sk-arrow"></div></div>
+            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:46px"></div></div><div class="sk sk-arrow"></div></div>
+            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:68px"></div></div><div class="sk sk-arrow"></div></div>
+            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:48px"></div></div><div class="sk sk-arrow"></div></div>
+            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:52px"></div></div><div class="sk sk-arrow"></div></div>
+            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:54px"></div></div><div class="sk sk-arrow"></div></div>
         </div>
     </div>
 
+    <!-- Projects: 2 rows -->
     <div class="section-block">
-        <div class="sk sk-label"></div>
+        <div class="sk sk-label" style="width:70px"></div>
         <div class="rows-group">
-            <div class="sk-row tall"><div class="sk sk-icon big"></div><div class="sk sk-line"></div></div>
-            <div class="sk-row tall"><div class="sk sk-icon big"></div><div class="sk sk-line"></div></div>
+            <div class="sk-row project">
+                <div class="sk-row-left">
+                    <div class="sk sk-icon big"></div>
+                    <div class="sk-info">
+                        <div class="sk sk-title" style="width:130px"></div>
+                        <div class="sk-meta-row"><div class="sk sk-meta" style="width:125px"></div></div>
+                    </div>
+                </div>
+                <div class="sk sk-arrow"></div>
+            </div>
+            <div class="sk-row project">
+                <div class="sk-row-left">
+                    <div class="sk sk-icon big"></div>
+                    <div class="sk-info">
+                        <div class="sk sk-title" style="width:92px"></div>
+                        <div class="sk-meta-row">
+                            <div class="sk sk-meta" style="width:115px"></div>
+                            <div class="sk sk-meta" style="width:110px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sk sk-arrow"></div>
+            </div>
         </div>
     </div>
 
+    <!-- Support & Contact: accordion row + Discord username box -->
     <div class="section-block">
-        <div class="sk sk-label"></div>
-        <div class="rows-group">
-            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
-            <div class="sk-row tall"><div class="sk sk-icon big"></div><div class="sk sk-line"></div></div>
+        <div class="sk sk-label" style="width:120px"></div>
+        <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:150px"></div></div><div class="sk sk-arrow"></div></div>
+        <div class="input-row-box">
+            <div class="sk-label-row"><div class="sk sk-label-icon"></div><div class="sk sk-label-text"></div></div>
+            <div class="input-group">
+                <div class="sk-input"><span class="sk sk-input-bar"></span></div>
+                <div class="sk sk-btn">Copy</div>
+            </div>
         </div>
     </div>
 
-    <div class="sk-footer"><div class="sk"></div></div>
+    <div class="site-footer">
+        <div class="sk sk-f-mail"></div>
+        <div class="sk sk-f-dot"></div>
+        <div class="sk sk-f-priv"></div>
+    </div>
 </div>
 
 <div class="main-container" id="page">
@@ -1097,12 +1176,7 @@ wireCopy(document.getElementById("copyBankBtn"), document.getElementById("bankAc
     function finish() {
         if (finished) return;
         finished = true;
-        if (!skeleton || prefersReducedMotion) {
-            root.classList.remove("is-loading");
-            return;
-        }
-        skeleton.classList.add("leaving");
-        setTimeout(() => root.classList.remove("is-loading"), 250);
+        root.classList.remove("is-loading");
     }
 
     function onReady() {
