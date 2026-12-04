@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="fonts.css">
 
 <script>
-/* Flags used by the skeleton screen + scroll animations (page still works if JS is off) */
+/* Flags used by the loading screen + scroll animations (page still works if JS is off) */
 (function () {
     var root = document.documentElement;
     root.classList.add('js', 'is-loading');
@@ -159,13 +159,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     letter-spacing: -0.01em;
 }
 
-/* ---------- Profile picture (right side of the description) ---------- */
+/* ---------- Profile picture (left side of the description) ---------- */
 .profile-pfp-container {
     flex: none;
     width: 160px;
     height: 160px;
     background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    border: 2px solid var(--border-subtle);
     padding: 0;
     display: flex;
     align-items: center;
@@ -661,125 +661,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     pointer-events: none;
 }
 
-/* ===== Skeleton screen (shown while the page loads) ===== */
+/* ===== Loading screen: the blank main frame until the page loads ===== */
 #skeleton {
     display: none;
-    transition: opacity 0.25s ease;
+    min-height: calc(100vh - 88px);
 }
 
 html.is-loading #skeleton {
-    display: flex;
+    display: block;
 }
 
 html.is-loading #page {
     display: none;
 }
-
-#skeleton.leaving {
-    opacity: 0;
-}
-
-.sk {
-    position: relative;
-    overflow: hidden;
-    background: var(--bg-hover);
-}
-
-.sk::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-    animation: sk-shimmer 1.4s ease-in-out infinite;
-}
-
-@keyframes sk-shimmer {
-    to { transform: translateX(100%); }
-}
-
-.sk-brand-icon { width: 28px; height: 28px; }
-.sk-brand-text { width: 130px; height: 18px; }
-#skeleton .profile-brand { min-height: 28.8px; }
-
-/* description box (heights add up to the real line boxes) */
-.sk-name       { width: 120px; height: 26px; margin: 6.2px 0; }
-.sk-badge      { flex: none; width: 24px; height: 24px; }
-.sk-tags       { display: flex; flex-wrap: wrap; gap: 6px; }
-.sk-tag        { width: 66px; height: 29.6px; }
-.sk-tag.wide   { width: 125px; }
-.sk-cta        { width: 200px; max-width: 100%; height: 16px; margin: 3.4px 0; }
-.sk-pfp        { flex: none; width: 160px; height: 160px; }
-
-/* section labels (real label line box = 17.76px) */
-.sk-label      { width: 110px; height: 12px; margin: 2.88px 0; }
-
-/* link rows (real row = 48.8px) */
-.sk-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: 48.8px;
-    padding: 0 16px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
-}
-
-.sk-row-left   { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.sk-icon       { flex: none; width: 19px; height: 19px; }
-.sk-icon.big   { width: 32px; height: 32px; }
-.sk-line       { width: 60px; height: 14px; }
-.sk-arrow      { flex: none; width: 8px; height: 13px; }
-
-/* project rows (real row = 70.24px, 3px left border like .project-btn) */
-.sk-row.project {
-    height: 70.24px;
-    border-left: 3px solid var(--border-subtle);
-}
-
-.sk-info       { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.sk-title      { height: 16px; margin: 3.76px 0; }
-.sk-meta-row   { display: flex; flex-wrap: wrap; column-gap: 12px; }
-.sk-meta       { height: 11px; margin: 3.86px 0; }
-
-/* support box (uses the real .input-row-box / .input-group so its height matches) */
-.sk-label-row  { display: flex; align-items: center; gap: 6px; height: 17.76px; }
-.sk-label-icon { flex: none; width: 12px; height: 12px; }
-.sk-label-text { width: 120px; height: 10px; }
-
-.sk-input {
-    flex: 1;
-    min-width: 0;
-    padding: 6px 10px;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 0.85rem;
-}
-
-.sk-input .sk-input-bar {
-    display: inline-block;
-    width: 90px;
-    height: 12px;
-    vertical-align: middle;
-}
-
-.sk-btn {
-    flex: none;
-    min-width: 92px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 16px;
-    font-family: inherit;
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: transparent;
-}
-
-/* footer (uses the real .site-footer) */
-.sk-f-mail     { width: 215px; height: 12px; margin: 3.84px 0; }
-.sk-f-dot      { width: 4px; height: 4px; }
-.sk-f-priv     { width: 82px; height: 12px; margin: 3.84px 0; }
 
 /* ===== Page entrance + scroll animation ===== */
 html.js .reveal:not(.in-view) {
@@ -797,8 +691,6 @@ html.js .reveal:not(.in-view) {
 
 /* ===== Respect "reduce motion" ===== */
 @media (prefers-reduced-motion: reduce) {
-    .sk::after { animation: none; }
-    #skeleton { transition: none; }
     .reveal.in-view { animation: none; }
     html.js .reveal:not(.in-view) { opacity: 1; }
     .copy-btn:active { transform: none; }
@@ -817,8 +709,7 @@ html.js .reveal:not(.in-view) {
         padding: 18px 14px;
         gap: 20px;
     }
-    .profile-pfp-container,
-    .sk-pfp {
+    .profile-pfp-container {
         width: 110px;
         height: 110px;
     }
@@ -833,11 +724,6 @@ html.js .reveal:not(.in-view) {
     .verified-badge { width: 20px; height: 20px; }
     .role-tag { font-size: 0.8rem; }
     .desc-cta { font-size: 0.85rem; }
-    .sk-name  { width: 98px; height: 22px; margin: 4.6px 0; }
-    .sk-badge { width: 20px; height: 20px; }
-    .sk-tag   { width: 58px; height: 27.2px; }
-    .sk-tag.wide { width: 112px; }
-    .sk-cta   { height: 14px; margin: 3.2px 0; }
 }
 </style>
 
@@ -848,92 +734,8 @@ html.js .reveal:not(.in-view) {
 <!-- Snow -->
 <canvas id="snow" class="snow" aria-hidden="true"></canvas>
 
-<!-- Skeleton screen (visible only while the page loads) -->
-<div class="main-container" id="skeleton" role="status" aria-label="Loading page">
-    <div class="profile-header">
-        <div class="profile-brand">
-            <div class="sk sk-brand-icon"></div>
-            <div class="sk sk-brand-text"></div>
-        </div>
-    </div>
-
-    <div class="description-row">
-        <div class="profile-description">
-            <div class="name-row">
-                <div class="sk sk-name"></div>
-                <div class="sk sk-badge"></div>
-            </div>
-            <div class="sk-tags">
-                <div class="sk sk-tag"></div>
-                <div class="sk sk-tag wide"></div>
-            </div>
-            <div class="sk sk-cta"></div>
-        </div>
-        <div class="sk sk-pfp"></div>
-    </div>
-
-    <!-- Channels & Socials: 6 rows -->
-    <div class="section-block">
-        <div class="sk sk-label"></div>
-        <div class="rows-group">
-            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:58px"></div></div><div class="sk sk-arrow"></div></div>
-            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:46px"></div></div><div class="sk sk-arrow"></div></div>
-            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:68px"></div></div><div class="sk sk-arrow"></div></div>
-            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:48px"></div></div><div class="sk sk-arrow"></div></div>
-            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:52px"></div></div><div class="sk sk-arrow"></div></div>
-            <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:54px"></div></div><div class="sk sk-arrow"></div></div>
-        </div>
-    </div>
-
-    <!-- Projects: 2 rows -->
-    <div class="section-block">
-        <div class="sk sk-label" style="width:70px"></div>
-        <div class="rows-group">
-            <div class="sk-row project">
-                <div class="sk-row-left">
-                    <div class="sk sk-icon big"></div>
-                    <div class="sk-info">
-                        <div class="sk sk-title" style="width:130px"></div>
-                        <div class="sk-meta-row"><div class="sk sk-meta" style="width:125px"></div></div>
-                    </div>
-                </div>
-                <div class="sk sk-arrow"></div>
-            </div>
-            <div class="sk-row project">
-                <div class="sk-row-left">
-                    <div class="sk sk-icon big"></div>
-                    <div class="sk-info">
-                        <div class="sk sk-title" style="width:92px"></div>
-                        <div class="sk-meta-row">
-                            <div class="sk sk-meta" style="width:115px"></div>
-                            <div class="sk sk-meta" style="width:110px"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="sk sk-arrow"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Support & Contact: accordion row + Discord username box -->
-    <div class="section-block">
-        <div class="sk sk-label" style="width:120px"></div>
-        <div class="sk-row"><div class="sk-row-left"><div class="sk sk-icon"></div><div class="sk sk-line" style="width:150px"></div></div><div class="sk sk-arrow"></div></div>
-        <div class="input-row-box">
-            <div class="sk-label-row"><div class="sk sk-label-icon"></div><div class="sk sk-label-text"></div></div>
-            <div class="input-group">
-                <div class="sk-input"><span class="sk sk-input-bar"></span></div>
-                <div class="sk sk-btn">Copy</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="site-footer">
-        <div class="sk sk-f-mail"></div>
-        <div class="sk sk-f-dot"></div>
-        <div class="sk sk-f-priv"></div>
-    </div>
-</div>
+<!-- Blank frame (visible only while the page loads) -->
+<div class="main-container" id="skeleton" role="status" aria-label="Loading page"></div>
 
 <div class="main-container" id="page">
 
@@ -947,6 +749,9 @@ html.js .reveal:not(.in-view) {
 
     <!-- Description Section -->
     <div class="description-row">
+        <div class="profile-pfp-container">
+            <img src="pfp.png" alt="Profile Picture" class="profile-pfp">
+        </div>
         <div class="profile-description">
             <div class="name-row">
                 <span class="desc-name">itzmrolas</span>
@@ -962,9 +767,6 @@ html.js .reveal:not(.in-view) {
                 <span class="role-tag">Content Creator</span>
             </div>
             <span class="desc-cta">Join the discord and follow!</span>
-        </div>
-        <div class="profile-pfp-container">
-            <img src="pfp.png" alt="Profile Picture" class="profile-pfp">
         </div>
     </div>
 
@@ -1166,11 +968,10 @@ function wireCopy(btn, input) {
 wireCopy(document.getElementById("copyBtn"), document.getElementById("discordUsername"));
 wireCopy(document.getElementById("copyBankBtn"), document.getElementById("bankAccount"));
 
-/* ---------- Skeleton screen ---------- */
+/* ---------- Loading screen ---------- */
 (function () {
     const root = document.documentElement;
-    const skeleton = document.getElementById("skeleton");
-    const MIN_SKELETON_MS = 0; /* keep the skeleton on screen at least this long */
+    const MIN_SKELETON_MS = 0; /* keep the blank frame on screen at least this long */
     let finished = false;
 
     function finish() {
