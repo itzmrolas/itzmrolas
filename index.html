@@ -12,12 +12,22 @@
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 
+<script>
+/* Flags used by the skeleton screen + scroll animations (page still works if JS is off) */
+(function () {
+    var root = document.documentElement;
+    root.classList.add('js', 'is-loading');
+    setTimeout(function () { root.classList.remove('is-loading'); }, 6000); /* failsafe */
+})();
+</script>
+
 <style>
 :root {
     --bg-body: #000000;
     --bg-container: #0a0a0a;
     --bg-surface: #121212;
     --bg-hover: #1c1c1c;
+    --bg-frame: #0a0a0a; /* main page frame - fully opaque */
     --border-subtle: #262626;
     --border-strong: #404040;
 
@@ -105,7 +115,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 .main-container {
     width: 100%;
     max-width: 680px;
-    background: var(--bg-container);
+    position: relative;
+    z-index: 1; /* above the Snow layer */
+    background: var(--bg-frame);
     border: 1px solid var(--border-subtle);
     padding: 28px;
     display: flex;
@@ -147,33 +159,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     letter-spacing: -0.01em;
 }
 
-/* ---------- Hero ---------- */
-.blog-hero {
-    display: flex;
-    gap: 18px;
-    align-items: flex-start;
-    justify-content: center;
-}
-
-.video-container {
-    flex: none;
-    height: 184px;
-    background: #000000;
-    aspect-ratio: 16/9;
-    display: flex;
-    border: 1px solid var(--border-subtle);
-}
-
-.video-container iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
+/* ---------- Profile picture (right side of the description) ---------- */
 .profile-pfp-container {
     flex: none;
-    width: 184px;
-    height: 184px;
+    width: 160px;
+    height: 160px;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     padding: 0;
@@ -194,23 +184,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 /* ---------- Description ---------- */
 .description-row {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
-    gap: 18px;
-    padding: 16px 18px;
+    gap: 40px;
+}
+
+.profile-description {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 18px 22px;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
 }
 
-.profile-description {
+.name-row {
     display: flex;
-    flex-direction: column;
-    gap: 8px;
+    align-items: center;
+    gap: 6px;
 }
 
 .desc-name {
     width: fit-content;
-    font-size: 1.15rem;
+    font-size: 1.6rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     background: linear-gradient(90deg, #ff4d1a, #ff1a1a, #ff4d1a);
@@ -232,23 +231,43 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     .desc-name { animation: none; }
 }
 
+/* Verified check next to the name */
+.verified-badge {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.55));
+}
+
+.verified-badge .vb-shape {
+    fill: var(--accent-blue);
+}
+
+.verified-badge .vb-check {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.4;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
 .role-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
 }
 
 .role-tag {
-    font-size: 0.78rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    padding: 3px 10px;
+    padding: 3px 11px;
     background: var(--bg-body);
     border: 1px solid var(--border-subtle);
     color: var(--text-normal);
 }
 
 .desc-cta {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     font-weight: 500;
     color: var(--text-muted);
 }
@@ -520,6 +539,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 }
 
 .copy-btn {
+    position: relative;
+    overflow: hidden;
+    min-width: 92px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     background: #ffffff;
     border: none;
     color: #000000;
@@ -529,7 +555,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+/* press feedback */
+.copy-btn:active {
+    transform: scale(0.93);
 }
 
 .copy-btn:hover {
@@ -546,9 +577,52 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     color: #ffffff;
 }
 
+/* "Copied" state: button pops, a light flash sweeps out, the check draws itself */
 .copy-btn.copied {
     background: var(--accent-green);
     color: #ffffff;
+    animation: copy-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.copy-btn.copied::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.45);
+    pointer-events: none;
+    animation: copy-flash 0.55s ease-out forwards;
+}
+
+.copy-check {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+}
+
+.copy-btn.copied .copy-check {
+    animation: copy-check-draw 0.35s ease-out 0.1s forwards;
+}
+
+@keyframes copy-pop {
+    0%   { transform: scale(0.9); }
+    55%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+@keyframes copy-flash {
+    from { transform: scale(0); opacity: 1; }
+    to   { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes copy-check-draw {
+    to { stroke-dashoffset: 0; }
 }
 
 /* ---------- Footer ---------- */
@@ -575,6 +649,127 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     color: var(--text-header);
 }
 
+/* ===== Snow ===== */
+/* In front of the background image (body::before, z-index -1),
+   behind the page (.main-container, z-index 1). */
+.snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ===== Skeleton screen (shown while the page loads) ===== */
+#skeleton {
+    display: none;
+    transition: opacity 0.25s ease;
+}
+
+html.is-loading #skeleton {
+    display: flex;
+}
+
+html.is-loading #page {
+    display: none;
+}
+
+#skeleton.leaving {
+    opacity: 0;
+}
+
+.sk {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-hover);
+}
+
+.sk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes sk-shimmer {
+    to { transform: translateX(100%); }
+}
+
+.sk-brand-icon { width: 28px; height: 28px; }
+.sk-brand-text { width: 130px; height: 18px; }
+.sk-name       { width: 110px; height: 18px; }
+.sk-tags       { display: flex; gap: 6px; }
+.sk-tag        { width: 50px; height: 22px; }
+.sk-tag.wide   { width: 100px; }
+.sk-cta        { width: 160px; height: 14px; }
+.sk-pfp        { flex: none; width: 160px; height: 160px; }
+.profile-description .sk-name { width: 150px; height: 26px; }
+.sk-label      { width: 110px; height: 12px; }
+
+.sk-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 49px;
+    padding: 12px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+}
+
+.sk-row.tall   { min-height: 68px; }
+.sk-icon       { flex: none; width: 19px; height: 19px; }
+.sk-icon.big   { width: 32px; height: 32px; }
+.sk-line       { width: 120px; height: 14px; }
+
+.sk-footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.sk-footer .sk { width: 220px; height: 14px; }
+
+/* ===== Page entrance + scroll animation ===== */
+html.js #page {
+    animation: page-in 0.4s ease backwards;
+}
+
+html.js .reveal:not(.in-view) {
+    opacity: 0;
+}
+
+.reveal.in-view {
+    animation: reveal-up 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) var(--d, 0ms) backwards;
+}
+
+@keyframes page-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes reveal-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ===== Respect "reduce motion" ===== */
+@media (prefers-reduced-motion: reduce) {
+    .sk::after { animation: none; }
+    #skeleton { transition: none; }
+    html.js #page,
+    .reveal.in-view { animation: none; }
+    html.js .reveal:not(.in-view) { opacity: 1; }
+    .copy-btn:active { transform: none; }
+    .copy-btn.copied,
+    .copy-btn.copied .copy-check { animation: none; }
+    .copy-btn.copied::after { display: none; }
+    .copy-check { stroke-dashoffset: 0; }
+}
+
 /* ---------- Small screens ---------- */
 @media (max-width: 600px) {
     body {
@@ -584,25 +779,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
         padding: 18px 14px;
         gap: 20px;
     }
-    .blog-hero {
-        flex-direction: column;
-        gap: 16px;
-    }
-    .video-container {
-        flex: none;
-        width: 100%;
-        height: auto;
-    }
-    .profile-pfp-container {
-        flex: none;
-        width: 150px;
-        height: 150px;
-        margin-inline: auto;
+    .profile-pfp-container,
+    .sk-pfp {
+        width: 110px;
+        height: 110px;
     }
     .description-row {
-        padding: 14px;
-        gap: 12px;
+        gap: 20px;
     }
+    .profile-description {
+        padding: 14px;
+        gap: 8px;
+    }
+    .desc-name { font-size: 1.3rem; }
+    .verified-badge { width: 20px; height: 20px; }
+    .role-tag { font-size: 0.8rem; }
+    .desc-cta { font-size: 0.85rem; }
 }
 </style>
 
@@ -610,7 +802,61 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 
 <body>
 
-<div class="main-container">
+<!-- Snow -->
+<canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+<!-- Skeleton screen (visible only while the page loads) -->
+<div class="main-container" id="skeleton" role="status" aria-label="Loading page">
+    <div class="profile-header">
+        <div class="profile-brand">
+            <div class="sk sk-brand-icon"></div>
+            <div class="sk sk-brand-text"></div>
+        </div>
+    </div>
+
+    <div class="description-row">
+        <div class="profile-description">
+            <div class="sk sk-name"></div>
+            <div class="sk-tags">
+                <div class="sk sk-tag"></div>
+                <div class="sk sk-tag wide"></div>
+            </div>
+            <div class="sk sk-cta"></div>
+        </div>
+        <div class="sk sk-pfp"></div>
+    </div>
+
+    <div class="section-block">
+        <div class="sk sk-label"></div>
+        <div class="rows-group">
+            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
+            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
+            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
+            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
+            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
+        </div>
+    </div>
+
+    <div class="section-block">
+        <div class="sk sk-label"></div>
+        <div class="rows-group">
+            <div class="sk-row tall"><div class="sk sk-icon big"></div><div class="sk sk-line"></div></div>
+            <div class="sk-row tall"><div class="sk sk-icon big"></div><div class="sk sk-line"></div></div>
+        </div>
+    </div>
+
+    <div class="section-block">
+        <div class="sk sk-label"></div>
+        <div class="rows-group">
+            <div class="sk-row"><div class="sk sk-icon"></div><div class="sk sk-line"></div></div>
+            <div class="sk-row tall"><div class="sk sk-icon big"></div><div class="sk sk-line"></div></div>
+        </div>
+    </div>
+
+    <div class="sk-footer"><div class="sk"></div></div>
+</div>
+
+<div class="main-container" id="page">
 
     <!-- Header -->
     <div class="profile-header">
@@ -620,25 +866,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
         </div>
     </div>
 
-    <!-- Hero Section -->
-    <div class="blog-hero">
-        <div class="video-container">
-            <iframe loading="lazy" src="https://www.youtube.com/embed/JpvDhbqkyAY" title="Featured Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-        <div class="profile-pfp-container">
-            <img src="pfp.png" alt="Profile Picture" class="profile-pfp">
-        </div>
-    </div>
-
     <!-- Description Section -->
     <div class="description-row">
         <div class="profile-description">
-            <span class="desc-name">itzmrolas</span>
+            <div class="name-row">
+                <span class="desc-name">itzmrolas</span>
+                <svg class="verified-badge" viewBox="0 0 24 24" role="img" aria-label="Verified">
+                    <title>Verified</title>
+                    <rect class="vb-shape" x="4" y="4" width="16" height="16"/>
+                    <rect class="vb-shape" x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/>
+                    <path class="vb-check" d="M8 12.4l2.8 2.8 5.4-5.8"/>
+                </svg>
+            </div>
             <div class="role-tags">
                 <span class="role-tag">Editor</span>
                 <span class="role-tag">Content Creator</span>
             </div>
             <span class="desc-cta">Join the discord and follow!</span>
+        </div>
+        <div class="profile-pfp-container">
+            <img src="pfp.png" alt="Profile Picture" class="profile-pfp">
         </div>
     </div>
 
@@ -801,26 +1048,170 @@ donationsToggle.addEventListener("keydown", (e) => {
     }
 });
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Copy buttons ---------- */
+const CHECK_SVG = '<svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>';
+
 function wireCopy(btn, input) {
+    let resetTimer;
+
+    const done = () => {
+        clearTimeout(resetTimer);
+        btn.classList.remove("copied");
+        void btn.offsetWidth; /* restart the animation if it is clicked again */
+        btn.innerHTML = CHECK_SVG + "<span>Copied</span>";
+        btn.classList.add("copied");
+        resetTimer = setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.textContent = "Copy";
+        }, 2000);
+    };
+
+    const fallback = () => {
+        input.select();
+        try {
+            if (document.execCommand("copy")) done();
+        } catch (e) { /* selection stays highlighted so it can be copied by hand */ }
+    };
+
     btn.addEventListener("click", () => {
-        const done = () => {
-            btn.innerText = "Copied";
-            btn.classList.add("copied");
-            setTimeout(() => {
-                btn.innerText = "Copy";
-                btn.classList.remove("copied");
-            }, 2000);
-        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(input.value).then(done).catch(() => input.select());
+            navigator.clipboard.writeText(input.value).then(done).catch(fallback);
         } else {
-            input.select();
+            fallback();
         }
     });
 }
 
 wireCopy(document.getElementById("copyBtn"), document.getElementById("discordUsername"));
 wireCopy(document.getElementById("copyBankBtn"), document.getElementById("bankAccount"));
+
+/* ---------- Skeleton screen ---------- */
+(function () {
+    const root = document.documentElement;
+    const skeleton = document.getElementById("skeleton");
+    const MIN_SKELETON_MS = 700; /* keep the skeleton on screen at least this long */
+    let finished = false;
+
+    function finish() {
+        if (finished) return;
+        finished = true;
+        if (!skeleton || prefersReducedMotion) {
+            root.classList.remove("is-loading");
+            return;
+        }
+        skeleton.classList.add("leaving");
+        setTimeout(() => root.classList.remove("is-loading"), 250);
+    }
+
+    function onReady() {
+        setTimeout(finish, Math.max(0, MIN_SKELETON_MS - performance.now()));
+    }
+
+    if (document.readyState === "complete") onReady();
+    else window.addEventListener("load", onReady, { once: true });
+})();
+
+/* ---------- Scroll animation (items fade up as they scroll into view) ---------- */
+(function () {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+    const targets = document.querySelectorAll(
+        "#page .profile-header, #page .description-row, #page .section-label, " +
+        "#page .rows-group > .row-item, #page .donations-accordion, " +
+        "#page .input-row-box, #page .site-footer"
+    );
+
+    targets.forEach((el) => el.classList.add("reveal"));
+
+    const io = new IntersectionObserver((entries) => {
+        let i = 0;
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.style.setProperty("--d", Math.min(i * 70, 420) + "ms"); /* stagger */
+            entry.target.classList.add("in-view");
+            io.unobserve(entry.target);
+            i++;
+        });
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+    targets.forEach((el) => io.observe(el));
+})();
+
+/* ===== Snow ===== */
+(function () {
+    const canvas = document.getElementById("snow");
+    if (!canvas || !canvas.getContext) return;
+
+    const ctx = canvas.getContext("2d");
+    const TAU = Math.PI * 2;
+    const rand = (min, max) => min + Math.random() * (max - min);
+
+    let w = 0, h = 0, flakes = [], last = 0, time = 0;
+
+    function makeFlake(anyHeight) {
+        const r = rand(0.8, 3.2);
+        return {
+            r: r,
+            x: rand(0, w),
+            y: anyHeight ? rand(0, h) : -r,
+            speed: 18 + r * 12 + rand(0, 12), /* px/second - bigger flakes fall faster */
+            sway: rand(8, 26),
+            freq: rand(0.4, 1.1),
+            phase: rand(0, TAU),
+            alpha: 0.35 + (r / 3.2) * 0.55
+        };
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#ffffff";
+        for (const f of flakes) {
+            const x = f.x + Math.sin(f.phase + time * f.freq) * f.sway;
+            ctx.globalAlpha = f.alpha;
+            ctx.beginPath();
+            ctx.arc(x, f.y, f.r, 0, TAU);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+    }
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.max(40, Math.min(160, Math.round((w * h) / 12000)));
+        while (flakes.length < count) flakes.push(makeFlake(true));
+        flakes.length = Math.min(flakes.length, count);
+        flakes.forEach((f) => { if (f.x > w) f.x = rand(0, w); });
+
+        if (prefersReducedMotion) draw(); /* static snow, no movement */
+    }
+
+    function step(ts) {
+        const dt = Math.min((ts - last) / 1000 || 0, 0.05);
+        last = ts;
+        time += dt;
+        for (const f of flakes) {
+            f.y += f.speed * dt;
+            if (f.y - f.r > h) {
+                f.y = -f.r;
+                f.x = rand(0, w);
+            }
+        }
+        draw();
+        requestAnimationFrame(step);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    if (!prefersReducedMotion) requestAnimationFrame(step);
+})();
 </script>
 
 </body>
