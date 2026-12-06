@@ -395,6 +395,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     color: var(--accent-red);
 }
 
+/* htmlOS project (teal glow) */
+.project-btn.project-teal {
+    border-left-color: #008080;
+    background: linear-gradient(90deg, rgba(0, 128, 128, 0.18), rgba(0, 128, 128, 0.05));
+    border-color: rgba(0, 128, 128, 0.45);
+    box-shadow: 0 0 14px rgba(0, 128, 128, 0.35);
+}
+
+.project-btn.project-teal:hover {
+    background: linear-gradient(90deg, rgba(0, 128, 128, 0.30), rgba(0, 128, 128, 0.10));
+    border-color: #008080;
+    box-shadow: 0 0 20px rgba(0, 128, 128, 0.6);
+}
+
+.project-btn.project-teal:hover .row-arrow {
+    color: #008080;
+}
+
+.project-desc {
+    grid-column: 1 / -1;
+    font-size: 0.8rem;
+    color: var(--text-muted, #9ca3af);
+}
+
 /* ---------- Project buttons ---------- */
 .project-btn {
     border-left: 3px solid #ff6a1a;
@@ -845,6 +869,16 @@ html.js .reveal:not(.in-view) {
                         <span class="project-title">Kuzyniakowo</span>
                         <span class="project-date">Started August 16th</span>
                         <span class="project-ended">Ended November 1st</span>
+                    </div>
+                </div>
+                <span class="row-arrow">&#x276F;</span>
+            </a>
+            <a class="row-item project-btn project-teal" href="https://htmlos.itzmrolas.eu" target="_blank" rel="noopener noreferrer">
+                <div class="row-left">
+                    <img src="htmlOS.png" alt="htmlOS" class="project-icon">
+                    <div class="project-info">
+                        <span class="project-title">htmlOS</span>
+                        <span class="project-desc">Windows in your browser!</span>
                     </div>
                 </div>
                 <span class="row-arrow">&#x276F;</span>
