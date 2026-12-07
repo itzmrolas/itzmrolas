@@ -2,64 +2,122 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>itzmrolas</title>
 <meta name="description" content="itzmrolas - editor, content creator and artist.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#efe8e1">
 
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="pfp.png">
 
-<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
 <script>
-/* Flags used by the loading screen + scroll animations (page still works if JS is off) */
 (function () {
     var root = document.documentElement;
     root.classList.add('js', 'is-loading');
-    setTimeout(function () { root.classList.remove('is-loading'); }, 6000); /* failsafe */
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        root.setAttribute('data-theme', 'dark');
+    }
+    setTimeout(function () { root.classList.remove('is-loading'); }, 6000);
 })();
 </script>
 
 <style>
 :root {
-    --bg-body: #000000;
-    --bg-container: #0a0a0a;
-    --bg-surface: #121212;
-    --bg-hover: #1c1c1c;
-    --bg-frame: #0a0a0a; /* main page frame - fully opaque */
-    --border-subtle: #262626;
-    --border-strong: #404040;
+    --kofi-accent: #c79671;
+    --kofi-accent-hover: #b8855f;
+    --kofi-accent-tint: rgba(199, 150, 113, 0.16);
+    --kofi-accent-tint-hover: rgba(199, 150, 113, 0.26);
+    --kofi-accent-border: rgba(199, 150, 113, 0.34);
 
-    --text-header: #ffffff;
-    --text-normal: #e5e5e5;
-    --text-muted: #8a8a8a;
+    --bg-body: #ebe2da;
+    --bg-surface: #ffffff;
+    --bg-layer-2: #e4dad0;
+    --bg-hover: #f7f2ed;
+    --nav-bg: rgba(250, 246, 242, 0.96);
 
-    --accent-blue: #3b82f6;
-    --accent-gold: #eab308;
-    --accent-red: #ef4444;
-    --accent-green: #22c55e;
+    --border-gray: #ddd0c4;
+    --border-strong: #c9b7a6;
+
+    --text-header: #1f242d;
+    --text-normal: #323842;
+    --text-muted: #6b7280;
+
+    --accent-blue: #1ac0ff;
+    --accent-gold: #d97706;
+    --accent-red: #dc2626;
+    --accent-green: #16a34a;
+    --accent-teal: #008080;
+
+    --shadow-card: 0 4px 20px rgba(42, 26, 14, 0.07);
+    --shadow-nav: 0 1px 6px rgba(42, 26, 14, 0.08);
+    --pfp-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --cover-grad: linear-gradient(135deg, rgba(199, 150, 113, 0.55), rgba(31, 36, 45, 0.55));
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --kofi-accent: #d2a17c;
+    --kofi-accent-hover: #dfaf8c;
+    --kofi-accent-tint: rgba(210, 161, 124, 0.16);
+    --kofi-accent-tint-hover: rgba(210, 161, 124, 0.25);
+    --kofi-accent-border: rgba(210, 161, 124, 0.32);
+
+    --bg-body: #140f0c;
+    --bg-surface: #1d1612;
+    --bg-layer-2: #261d18;
+    --bg-hover: #251c17;
+    --nav-bg: rgba(20, 15, 12, 0.94);
+
+    --border-gray: #332720;
+    --border-strong: #47362c;
+
+    --text-header: #f5efe9;
+    --text-normal: #dfd5cc;
+    --text-muted: #a69688;
+
+    --accent-red: #f87171;
+    --accent-green: #4ade80;
+    --accent-teal: #2dd4bf;
+
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.45);
+    --shadow-nav: 0 1px 8px rgba(0, 0, 0, 0.55);
+    --pfp-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    --cover-grad: linear-gradient(135deg, rgba(199, 150, 113, 0.38), rgba(15, 11, 8, 0.72));
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    border-radius: 0 !important;
 }
 
 html {
-    color-scheme: dark;
-    scrollbar-color: var(--bg-surface) var(--bg-body);
+    color-scheme: light;
+    scroll-behavior: smooth;
 }
 
 ::selection {
-    background: #ffffff;
-    color: #000000;
+    background: var(--kofi-accent);
+    color: #ffffff;
 }
 
-/* ---------- No text selection / no dragging ---------- */
 body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--bg-body);
+    font-family: 'DM Sans', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-normal);
+    line-height: 1.5;
+    padding-top: 64px;
+    padding-bottom: 48px;
+    transition: background-color 0.2s ease, color 0.2s ease;
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
@@ -70,135 +128,239 @@ img, svg, a {
     user-drag: none;
 }
 
-img {
-    -webkit-user-select: none;
-    user-select: none;
-}
-
-/* keep the copy fields working */
 input, .custom-input {
     -webkit-user-select: text;
     user-select: text;
 }
 
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    background-color: var(--bg-body);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: var(--text-normal);
-    line-height: 1.5;
-    display: flex;
-    justify-content: center;
-    padding: 44px 16px;
-}
-
-/* ---------- Background image (darkened) ---------- */
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-        url('background.jpg') center / cover no-repeat;
-    pointer-events: none;
-}
-
-a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:focus-visible {
-    outline: 2px solid #ffffff;
+a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:focus-visible, .kofi-tab:focus-visible {
+    outline: 2px solid var(--kofi-accent);
     outline-offset: 2px;
 }
 
-/* ---------- Centered Main Container ---------- */
-.main-container {
-    width: 100%;
-    max-width: 680px;
-    position: relative;
-    z-index: 1; /* above the Snow layer */
-    background: var(--bg-frame);
-    border: 1px solid var(--border-subtle);
-    padding: 28px;
+/* ---------- Sticky Top Navbar (Ko-fi style) ---------- */
+.kofi-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-gray);
+    box-shadow: var(--shadow-nav);
+    z-index: 50;
     display: flex;
-    flex-direction: column;
-    gap: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
 }
 
-/* ---------- Header ---------- */
-.profile-header {
+.kofi-navbar-inner {
+    width: 100%;
+    max-width: 720px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 16px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
 }
 
-.profile-brand {
-    display: flex;
+.navbar-creator {
+    display: inline-flex;
     align-items: center;
     gap: 10px;
+    text-decoration: none;
+    color: var(--text-header);
 }
 
-.profile-favicon {
-    width: 28px;
-    height: 28px;
-    display: block;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    background: none;
-    padding: 0;
+.navbar-creator-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--kofi-accent);
 }
 
-.profile-title {
-    font-size: 1.2rem;
+.nav-profile-title {
+    font-size: 1.15rem;
     font-weight: 800;
     color: var(--text-header);
     letter-spacing: -0.01em;
 }
 
-/* ---------- Profile picture (left side of the description) ---------- */
-.profile-pfp-container {
-    flex: none;
-    width: 160px;
-    height: 160px;
-    background: var(--bg-surface);
-    border: 2px solid var(--border-subtle);
-    padding: 0;
+.nav-cta-group {
     display: flex;
     align-items: center;
+    gap: 8px;
+}
+
+.theme-toggle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--border-gray);
+    background: var(--bg-surface);
+    color: var(--text-header);
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--kofi-accent);
+    color: var(--kofi-accent);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+html:not([data-theme="dark"]) .icon-sun {
+    display: none;
+}
+
+html[data-theme="dark"] .icon-moon {
+    display: none;
+}
+
+.kofi-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: var(--kofi-accent);
+    border: 1px solid var(--kofi-accent);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 8px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.12s ease;
+    white-space: nowrap;
+}
+
+.kofi-btn-primary:hover {
+    background-color: var(--kofi-accent-hover);
+    color: #ffffff;
+}
+
+.kofi-btn-primary:active {
+    transform: scale(0.97);
+}
+
+.kofi-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: var(--kofi-accent-tint);
+    color: var(--kofi-accent);
+    border: 1px solid transparent;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.kofi-btn-secondary:hover {
+    background: var(--kofi-accent-tint-hover);
+}
+
+/* ---------- Main Page Wrapper ---------- */
+.page-shell {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ---------- Creator Profile Hero Card ---------- */
+.creator-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-gray);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
     overflow: hidden;
 }
 
-.profile-pfp {
-    display: block;
+.creator-cover {
+    height: 150px;
     width: 100%;
-    height: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
+    position: relative;
+    background:
+        var(--cover-grad),
+        url('background.jpg') center / cover no-repeat;
 }
 
-/* ---------- Description ---------- */
-.description-row {
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    gap: 40px;
-}
-
-.profile-description {
-    flex: 1;
+.creator-card-body {
+    padding: 0 24px 20px;
+    position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-    min-width: 0;
-    padding: 18px 22px;
+    gap: 14px;
+}
+
+.creator-top-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: -46px;
+    flex-wrap: wrap;
+}
+
+.profile-pfp-container {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
     background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    padding: 4px;
+    box-shadow: var(--pfp-shadow);
+    flex: none;
+}
+
+.profile-pfp {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.creator-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 4px;
+}
+
+.creator-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .name-row {
@@ -208,47 +370,28 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 }
 
 .desc-name {
-    width: fit-content;
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
-    background: linear-gradient(90deg, #ff4d1a, #ff1a1a, #ff4d1a);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    filter: drop-shadow(0 0 6px rgba(255, 60, 30, 0.75)) drop-shadow(0 0 16px rgba(255, 20, 20, 0.5));
-    animation: name-flow 3.5s linear infinite;
+    color: var(--text-header);
+    letter-spacing: -0.02em;
 }
 
-@keyframes name-flow {
-    from { background-position: 0% 0; }
-    to   { background-position: 200% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .desc-name { animation: none; }
-}
-
-/* Verified check next to the name */
 .verified-badge {
+    width: 20px;
+    height: 20px;
     flex: none;
-    width: 24px;
-    height: 24px;
-    filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.55));
 }
 
 .verified-badge .vb-shape {
-    fill: var(--accent-blue);
+    fill: var(--kofi-accent);
 }
 
 .verified-badge .vb-check {
     fill: none;
     stroke: #ffffff;
-    stroke-width: 2.4;
-    stroke-linecap: square;
-    stroke-linejoin: miter;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .role-tags {
@@ -258,39 +401,104 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 }
 
 .role-tag {
-    font-size: 0.9rem;
-    font-weight: 600;
-    padding: 3px 11px;
-    background: var(--bg-body);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-normal);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--kofi-accent-tint);
+    color: var(--kofi-accent);
 }
 
 .desc-cta {
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: 0.94rem;
     color: var(--text-muted);
+    font-weight: 500;
 }
 
-/* ---------- Sections ---------- */
-.section-block {
+.commission-status-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: var(--kofi-accent-tint);
+    color: var(--kofi-accent);
+    border: 1px solid var(--kofi-accent-border);
+}
+
+.commission-status-banner a {
+    color: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ---------- Ko-fi Profile Tabs ---------- */
+.kofi-tabs-bar {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--border-gray);
+    background: var(--bg-surface);
+    padding: 0 16px;
+    gap: 4px;
+    overflow-x: auto;
+}
+
+.kofi-tab {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.kofi-tab:hover {
+    color: var(--kofi-accent);
+    border-bottom-color: rgba(199, 150, 113, 0.45);
+}
+
+.kofi-tab.active {
+    color: var(--kofi-accent);
+    border-bottom: 3px solid var(--kofi-accent);
+}
+
+/* ---------- Content Cards / Sections ---------- */
+.section-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-gray);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
+}
+
+.section-card.is-hidden {
+    display: none !important;
 }
 
 .section-label {
-    font-size: 0.74rem;
+    font-size: 0.8rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     color: var(--text-muted);
 }
 
 .rows-group {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
 }
 
 .row-item {
@@ -299,17 +507,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     justify-content: space-between;
     padding: 12px 16px;
     background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-gray);
+    border-radius: 10px;
     text-decoration: none;
     color: var(--text-normal);
     font-size: 0.95rem;
-    font-weight: 600;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    font-weight: 700;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 
 .row-item:hover {
     background: var(--bg-hover);
-    border-color: var(--border-strong);
+    border-color: var(--kofi-accent);
     color: var(--text-header);
 }
 
@@ -320,127 +529,101 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 }
 
 .row-item svg {
-    width: 19px;
-    height: 19px;
+    width: 20px;
+    height: 20px;
     fill: currentColor;
     color: var(--text-muted);
     transition: color 0.15s ease;
-}
-
-.row-item:hover svg {
-    color: var(--text-header);
+    flex: none;
 }
 
 .row-arrow {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     color: var(--text-muted);
     transition: transform 0.15s ease, color 0.15s ease;
 }
 
 .row-item:hover .row-arrow {
     transform: translateX(3px);
-    color: var(--text-header);
+    color: var(--kofi-accent);
 }
 
-/* ---------- Social brand colours ---------- */
+/* Brand Icon Colors */
 .brand-yt svg, .brand-yt:hover svg { color: #ff0000; }
 .brand-tw svg, .brand-tw:hover svg { color: #9146ff; }
 .brand-sp svg, .brand-sp:hover svg { color: #1db954; }
 .brand-dc svg, .brand-dc:hover svg { color: #5865f2; }
 .brand-tt svg, .brand-tt:hover svg {
-    color: #ffffff;
+    color: var(--text-header);
     filter: drop-shadow(-1px -1px 0 #25f4ee) drop-shadow(1px 1px 0 #fe2c55);
 }
 
-/* ---------- Projects ---------- */
+/* ---------- Projects (Clean Icon, No Box/Border) ---------- */
 .project-icon {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     object-fit: contain;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-body);
-    padding: 3px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    flex: none;
 }
 
 .project-info {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-content: start;
-    column-gap: 12px;
-    row-gap: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
 }
 
 .project-title {
-    grid-column: 1 / -1;
     font-size: 0.98rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text-header);
 }
 
-.project-date {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--accent-gold);
+.project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
-.aternos-date {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--accent-gold);
+.price-chip {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: var(--kofi-accent-tint);
+    color: var(--kofi-accent);
 }
 
-.project-ended {
-    font-size: 0.78rem;
-    font-weight: 600;
+.price-chip.chip-ended {
+    background: rgba(220, 38, 38, 0.12);
     color: var(--accent-red);
 }
 
-/* htmlOS project (teal glow) */
+.price-chip.chip-teal {
+    background: rgba(0, 128, 128, 0.14);
+    color: var(--accent-teal);
+}
+
+.project-btn {
+    border-left: 4px solid var(--kofi-accent);
+}
+
 .project-btn.project-teal {
-    border-left-color: #008080;
-    background: linear-gradient(90deg, rgba(0, 128, 128, 0.18), rgba(0, 128, 128, 0.05));
-    border-color: rgba(0, 128, 128, 0.45);
-    box-shadow: 0 0 14px rgba(0, 128, 128, 0.35);
+    border-left-color: var(--accent-teal);
 }
 
 .project-btn.project-teal:hover {
-    background: linear-gradient(90deg, rgba(0, 128, 128, 0.30), rgba(0, 128, 128, 0.10));
-    border-color: #008080;
-    box-shadow: 0 0 20px rgba(0, 128, 128, 0.6);
-}
-
-.project-btn.project-teal:hover .row-arrow {
-    color: #008080;
-}
-
-.project-desc {
-    grid-column: 1 / -1;
-    font-size: 0.8rem;
-    color: var(--text-muted, #9ca3af);
-}
-
-/* ---------- Project buttons ---------- */
-.project-btn {
-    border-left: 3px solid #ff6a1a;
-    background: linear-gradient(90deg, rgba(255, 138, 0, 0.14), rgba(255, 45, 45, 0.05));
-    border-color: rgba(255, 106, 26, 0.45);
-    border-left-color: #ff6a1a;
-}
-
-.project-btn:hover {
-    background: linear-gradient(90deg, rgba(255, 138, 0, 0.24), rgba(255, 45, 45, 0.10));
-    border-color: #ff5a1f;
-    box-shadow: 0 0 14px rgba(255, 90, 30, 0.35);
-}
-
-.project-btn:hover .row-arrow {
-    color: #ff8a00;
+    border-color: var(--accent-teal);
 }
 
 /* ---------- Support & Contact ---------- */
 .donations-accordion {
     background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-gray);
+    border-radius: 10px;
     overflow: hidden;
 }
 
@@ -448,33 +631,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
+    padding: 13px 16px;
     cursor: pointer;
     font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-normal);
-    transition: background 0.15s ease, color 0.15s ease;
+    font-weight: 700;
+    color: var(--text-header);
+    transition: background 0.15s ease;
 }
 
 .donations-toggle:hover {
     background: var(--bg-hover);
-    color: var(--text-header);
 }
 
 .donations-toggle svg {
-    width: 19px;
-    height: 19px;
+    width: 20px;
+    height: 20px;
     fill: currentColor;
-    color: var(--text-muted);
+    color: var(--kofi-accent);
 }
 
 .donations-accordion.active .donations-toggle {
-    border-bottom: 1px solid var(--border-subtle);
-    background: var(--bg-hover);
+    border-bottom: 1px solid var(--border-gray);
+    background: var(--kofi-accent-tint);
+    color: var(--kofi-accent);
 }
 
 .donations-accordion.active .donations-toggle .row-arrow {
     transform: rotate(90deg);
+    color: var(--kofi-accent);
 }
 
 .donations-body {
@@ -485,7 +669,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     display: flex;
     flex-direction: column;
     gap: 12px;
-    background: var(--bg-container);
+    background: var(--bg-hover);
 }
 
 .donations-accordion.active .donations-body {
@@ -499,35 +683,35 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     justify-content: space-between;
     padding: 10px 14px;
     background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
     text-decoration: none;
-    color: var(--text-normal);
-    font-size: 0.9rem;
-    font-weight: 600;
+    color: var(--text-header);
+    font-size: 0.92rem;
+    font-weight: 700;
     transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .nested-donation-link svg {
-    color: var(--text-muted);
+    color: #0070ba;
 }
 
 .nested-donation-link:hover {
-    background: var(--bg-hover);
-    border-color: var(--border-strong);
-    color: var(--text-header);
+    border-color: var(--kofi-accent);
 }
 
 .input-row-box {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 12px 16px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-subtle);
+    padding: 14px 16px;
+    background: var(--bg-layer-2);
+    border: 1px solid var(--border-gray);
+    border-radius: 10px;
 }
 
 .input-label-row {
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -539,15 +723,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 
 .input-label-row svg {
     fill: currentColor;
-    color: var(--text-muted);
+    color: var(--kofi-accent);
 }
 
 .input-group {
     display: flex;
     gap: 8px;
-    background: var(--bg-body);
+    background: var(--bg-surface);
     padding: 4px;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
 }
 
 .custom-input {
@@ -556,10 +741,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     background: transparent;
     border: none;
     padding: 6px 10px;
-    color: var(--text-normal);
+    color: var(--text-header);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
+    font-size: 0.86rem;
+    font-weight: 500;
     outline: none;
+}
+
+#discordUsername {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
 }
 
 .copy-btn {
@@ -570,51 +761,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: #ffffff;
+    background: var(--kofi-accent);
     border: none;
-    color: #000000;
+    border-radius: 6px;
+    color: #ffffff;
     padding: 6px 16px;
     font-family: inherit;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    transition: background 0.15s ease, transform 0.12s ease;
 }
 
-/* press feedback */
 .copy-btn:active {
-    transform: scale(0.93);
+    transform: scale(0.95);
 }
 
 .copy-btn:hover {
-    background: var(--accent-green);
-    color: #ffffff;
+    background: var(--kofi-accent-hover);
 }
 
-#discordUsername {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-#discordUsername::selection {
-    background: #5b7a9d;
-    color: #ffffff;
-}
-
-/* "Copied" state: button pops, a light flash sweeps out, the check draws itself */
 .copy-btn.copied {
     background: var(--accent-green);
     color: #ffffff;
-    animation: copy-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.copy-btn.copied::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.45);
-    pointer-events: none;
-    animation: copy-flash 0.55s ease-out forwards;
 }
 
 .copy-check {
@@ -624,36 +794,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     fill: none;
     stroke: currentColor;
     stroke-width: 3;
-    stroke-linecap: square;
-    stroke-linejoin: miter;
-    stroke-dasharray: 24;
-    stroke-dashoffset: 24;
-}
-
-.copy-btn.copied .copy-check {
-    animation: copy-check-draw 0.35s ease-out 0.1s forwards;
-}
-
-@keyframes copy-pop {
-    0%   { transform: scale(0.9); }
-    55%  { transform: scale(1.08); }
-    100% { transform: scale(1); }
-}
-
-@keyframes copy-flash {
-    from { transform: scale(0); opacity: 1; }
-    to   { transform: scale(2.4); opacity: 0; }
-}
-
-@keyframes copy-check-draw {
-    to { stroke-dashoffset: 0; }
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 /* ---------- Footer ---------- */
 .site-footer {
-    border-top: 1px solid var(--border-subtle);
-    padding-top: 16px;
-    font-size: 0.82rem;
+    padding-top: 8px;
+    font-size: 0.84rem;
     color: var(--text-muted);
     display: flex;
     gap: 10px;
@@ -665,17 +813,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
 .site-footer a {
     color: var(--text-muted);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
     transition: color 0.15s ease;
 }
 
 .site-footer a:hover {
-    color: var(--text-header);
+    color: var(--kofi-accent);
 }
 
-/* ===== Snow ===== */
-/* In front of the background image (body::before, z-index -1),
-   behind the page (.main-container, z-index 1). */
+/* ---------- Subtle Ambient Particles ---------- */
 .snow {
     position: fixed;
     inset: 0;
@@ -685,10 +831,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, .donations-toggle:fo
     pointer-events: none;
 }
 
-/* ===== Loading screen: the blank main frame until the page loads ===== */
+/* ---------- Loading Skeleton ---------- */
 #skeleton {
     display: none;
-    min-height: calc(100vh - 88px);
+    min-height: 420px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-gray);
+    border-radius: 16px;
 }
 
 html.is-loading #skeleton {
@@ -699,103 +848,136 @@ html.is-loading #page {
     display: none;
 }
 
-/* ===== Page entrance + scroll animation ===== */
+/* ---------- Reveal Animation ---------- */
 html.js .reveal:not(.in-view) {
     opacity: 0;
 }
 
 .reveal.in-view {
-    animation: reveal-up 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) var(--d, 0ms) backwards;
+    animation: reveal-up 0.45s cubic-bezier(0.22, 0.8, 0.3, 1) var(--d, 0ms) backwards;
 }
 
 @keyframes reveal-up {
-    from { opacity: 0; transform: translateY(14px); }
+    from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: none; }
 }
 
-/* ===== Respect "reduce motion" ===== */
 @media (prefers-reduced-motion: reduce) {
     .reveal.in-view { animation: none; }
     html.js .reveal:not(.in-view) { opacity: 1; }
-    .copy-btn:active { transform: none; }
-    .copy-btn.copied,
-    .copy-btn.copied .copy-check { animation: none; }
-    .copy-btn.copied::after { display: none; }
-    .copy-check { stroke-dashoffset: 0; }
 }
 
-/* ---------- Small screens ---------- */
 @media (max-width: 600px) {
-    body {
-        padding: 16px 8px;
+    .creator-cover {
+        height: 115px;
     }
-    .main-container {
-        padding: 18px 14px;
-        gap: 20px;
+    .creator-card-body {
+        padding: 0 16px 16px;
     }
     .profile-pfp-container {
-        width: 110px;
-        height: 110px;
+        width: 80px;
+        height: 80px;
     }
-    .description-row {
-        gap: 20px;
+    .creator-top-row {
+        margin-top: -38px;
     }
-    .profile-description {
-        padding: 14px;
-        gap: 8px;
+    .desc-name {
+        font-size: 1.35rem;
     }
-    .desc-name { font-size: 1.3rem; }
-    .verified-badge { width: 20px; height: 20px; }
-    .role-tag { font-size: 0.8rem; }
-    .desc-cta { font-size: 0.85rem; }
+    .section-card {
+        padding: 16px;
+    }
+    .commission-status-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 </style>
-
 </head>
 
 <body>
 
-<!-- Snow -->
 <canvas id="snow" class="snow" aria-hidden="true"></canvas>
 
-<!-- Blank frame (visible only while the page loads) -->
-<div class="main-container" id="skeleton" role="status" aria-label="Loading page"></div>
-
-<div class="main-container" id="page">
-
-    <!-- Header -->
-    <div class="profile-header">
-        <div class="profile-brand">
-            <img src="favicon.png" alt="" class="profile-favicon">
-            <h1 class="profile-title">itzmrolas.eu</h1>
-        </div>
-    </div>
-
-    <!-- Description Section -->
-    <div class="description-row">
-        <div class="profile-pfp-container">
-            <img src="pfp.png" alt="Profile Picture" class="profile-pfp">
-        </div>
-        <div class="profile-description">
-            <div class="name-row">
-                <span class="desc-name">itzmrolas</span>
-                <svg class="verified-badge" viewBox="0 0 24 24" role="img" aria-label="Verified">
-                    <title>Verified</title>
-                    <rect class="vb-shape" x="4" y="4" width="16" height="16"/>
-                    <rect class="vb-shape" x="4" y="4" width="16" height="16" transform="rotate(45 12 12)"/>
-                    <path class="vb-check" d="M8 12.4l2.8 2.8 5.4-5.8"/>
+<!-- Sticky Ko-fi Navbar -->
+<nav class="kofi-navbar">
+    <div class="kofi-navbar-inner">
+        <a class="navbar-creator" href="#page" title="itzmrolas">
+            <img class="navbar-creator-img" src="pfp.png" alt="itzmrolas">
+            <span class="nav-profile-title">itzmrolas</span>
+        </a>
+        <div class="nav-cta-group">
+            <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                 </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="page-shell" id="skeleton" role="status" aria-label="Loading page"></div>
+
+<div class="page-shell" id="page">
+
+    <!-- Creator Profile Card -->
+    <div class="creator-card">
+        <div class="creator-cover"></div>
+        <div class="creator-card-body">
+            <div class="creator-top-row">
+                <div class="profile-pfp-container">
+                    <img src="pfp.png" alt="Profile Picture" class="profile-pfp">
+                </div>
+                <div class="creator-actions">
+                    <a href="https://www.youtube.com/@itzmrolas" target="_blank" rel="noopener noreferrer" class="kofi-btn-secondary">Subscribe</a>
+                    <a href="https://discord.gg/HHQgBwKASf" target="_blank" rel="noopener noreferrer" class="kofi-btn-secondary">Discord</a>
+                    <a href="https://paypal.me/itzmrolas" target="_blank" rel="noopener noreferrer" class="kofi-btn-primary">Donate</a>
+                </div>
             </div>
-            <div class="role-tags">
-                <span class="role-tag">Editor</span>
-                <span class="role-tag">Content Creator</span>
+
+            <div class="creator-identity">
+                <div class="name-row">
+                    <h1 class="desc-name">itzmrolas</h1>
+                    <svg class="verified-badge" viewBox="0 0 24 24" role="img" aria-label="Verified">
+                        <title>Verified</title>
+                        <circle class="vb-shape" cx="12" cy="12" r="10"/>
+                        <path class="vb-check" d="M8 12.4l2.8 2.8 5.4-5.8"/>
+                    </svg>
+                </div>
+                <div class="role-tags">
+                    <span class="role-tag">Editor</span>
+                    <span class="role-tag">Content Creator</span>
+                </div>
             </div>
-            <span class="desc-cta">Join the discord and follow!</span>
+
+            <div class="commission-status-banner">
+                <span>Check out active servers, projects &amp; community links below!</span>
+                <a href="https://discord.gg/HHQgBwKASf" target="_blank" rel="noopener noreferrer">Join Discord</a>
+            </div>
+        </div>
+
+        <!-- Ko-fi Style Profile Tabs -->
+        <div class="kofi-tabs-bar" role="tablist" aria-label="Profile sections">
+            <button type="button" class="kofi-tab active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="kofi-tab" role="tab" aria-selected="false" data-filter="socials">Channels &amp; Socials</button>
+            <button type="button" class="kofi-tab" role="tab" aria-selected="false" data-filter="projects">Projects</button>
+            <button type="button" class="kofi-tab" role="tab" aria-selected="false" data-filter="support">Support &amp; Contact</button>
         </div>
     </div>
 
-    <!-- Official Links Section -->
-    <div class="section-block">
+    <!-- Channels & Socials -->
+    <div class="section-card" data-category="socials">
         <div class="section-label">Channels &amp; Socials</div>
         <div class="rows-group">
             <a class="row-item brand-yt" href="https://www.youtube.com/@itzmrolas" target="_blank" rel="noopener noreferrer">
@@ -848,8 +1030,8 @@ html.js .reveal:not(.in-view) {
         </div>
     </div>
 
-    <!-- Projects Section -->
-    <div class="section-block">
+    <!-- Projects -->
+    <div class="section-card" data-category="projects">
         <div class="section-label">Projects</div>
         <div class="rows-group">
             <a class="row-item project-btn" href="https://itzmrolas.eu/aternos" target="_blank" rel="noopener noreferrer">
@@ -857,28 +1039,36 @@ html.js .reveal:not(.in-view) {
                     <img src="favicon.png" alt="Minecraft Survival" class="project-icon">
                     <div class="project-info">
                         <span class="project-title">Minecraft Survival</span>
-                        <span class="aternos-date">Started November 1st</span>
+                        <div class="project-badges">
+                            <span class="price-chip">Started November 1st</span>
+                        </div>
                     </div>
                 </div>
                 <span class="row-arrow">&#x276F;</span>
             </a>
+
             <a class="row-item project-btn" href="https://itzmrolas.eu/kuzyniakowo" target="_blank" rel="noopener noreferrer">
                 <div class="row-left">
                     <img src="icon.png" alt="Kuzyniakowo" class="project-icon">
                     <div class="project-info">
                         <span class="project-title">Kuzyniakowo</span>
-                        <span class="project-date">Started August 16th</span>
-                        <span class="project-ended">Ended November 1st</span>
+                        <div class="project-badges">
+                            <span class="price-chip">Started August 16th</span>
+                            <span class="price-chip chip-ended">Ended November 1st</span>
+                        </div>
                     </div>
                 </div>
                 <span class="row-arrow">&#x276F;</span>
             </a>
+
             <a class="row-item project-btn project-teal" href="https://htmlos.itzmrolas.eu" target="_blank" rel="noopener noreferrer">
                 <div class="row-left">
                     <img src="htmlOS.png" alt="htmlOS" class="project-icon">
                     <div class="project-info">
                         <span class="project-title">htmlOS</span>
-                        <span class="project-desc">Windows in your browser!</span>
+                        <div class="project-badges">
+                            <span class="price-chip chip-teal">Windows in your browser!</span>
+                        </div>
                     </div>
                 </div>
                 <span class="row-arrow">&#x276F;</span>
@@ -886,8 +1076,8 @@ html.js .reveal:not(.in-view) {
         </div>
     </div>
 
-    <!-- Support & Contact Info Section -->
-    <div class="section-block">
+    <!-- Support & Contact -->
+    <div class="section-card" data-category="support">
         <div class="section-label">Support &amp; Contact</div>
 
         <div class="donations-accordion" id="donationsAccordion">
@@ -901,7 +1091,7 @@ html.js .reveal:not(.in-view) {
             <div class="donations-body" id="donationsBody">
                 <a class="nested-donation-link" href="https://paypal.me/itzmrolas" target="_blank" rel="noopener noreferrer">
                     <div class="row-left">
-                        <svg style="width:16px;height:16px;fill:currentColor;" viewBox="0 0 24 24"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.77.77 0 0 1 .761-.65h6.398c2.906 0 5.105.748 5.86 2.083.69 1.22.427 2.923-.621 4.296-1.127 1.474-3.003 2.302-5.426 2.302H9.255a.641.641 0 0 0-.633.54l-.87 5.518-.016.103-.66 4.185a.641.641 0 0 1-.633.54h-.367zm12.37-13.43c-.443-.781-1.428-1.258-2.768-1.335h-5.01l-2.09 13.25h1.868a.641.641 0 0 0 .633-.54l.87-5.518a.77.77 0 0 1 .761-.65h1.232c3.55 0 6.136-1.393 6.942-3.87.327-1.006.185-1.921-.438-2.337z"/></svg>
+                        <svg style="width:18px;height:18px;fill:currentColor;" viewBox="0 0 24 24"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.77.77 0 0 1 .761-.65h6.398c2.906 0 5.105.748 5.86 2.083.69 1.22.427 2.923-.621 4.296-1.127 1.474-3.003 2.302-5.426 2.302H9.255a.641.641 0 0 0-.633.54l-.87 5.518-.016.103-.66 4.185a.641.641 0 0 1-.633.54h-.367zm12.37-13.43c-.443-.781-1.428-1.258-2.768-1.335h-5.01l-2.09 13.25h1.868a.641.641 0 0 0 .633-.54l.87-5.518a.77.77 0 0 1 .761-.65h1.232c3.55 0 6.136-1.393 6.942-3.87.327-1.006.185-1.921-.438-2.337z"/></svg>
                         <span>PayPal</span>
                     </div>
                     <span class="row-arrow">&#x276F;</span>
@@ -909,12 +1099,12 @@ html.js .reveal:not(.in-view) {
 
                 <div style="display:flex; flex-direction:column; gap:6px;">
                     <div class="input-label-row">
-                        <svg style="width:12px;height:12px;fill:currentColor;" viewBox="0 0 24 24"><path d="M4 10h2v7H4zm6 0h2v7h-2zm6 0h2v7h-2zM2 22h20v-3H2v3zm10-20L2 6v2h20V6l-10-4z"/></svg>
+                        <svg style="width:13px;height:13px;fill:currentColor;" viewBox="0 0 24 24"><path d="M4 10h2v7H4zm6 0h2v7h-2zm6 0h2v7h-2zM2 22h20v-3H2v3zm10-20L2 6v2h20V6l-10-4z"/></svg>
                         <span>Bank Transfer (PLN)</span>
                     </div>
                     <div class="input-group">
                         <input type="text" class="custom-input" id="bankAccount" value="26 1050 1445 1000 0098 5161 0189" readonly />
-                        <button class="copy-btn" id="copyBankBtn">Copy</button>
+                        <button type="button" class="copy-btn" id="copyBankBtn">Copy</button>
                     </div>
                 </div>
             </div>
@@ -922,12 +1112,12 @@ html.js .reveal:not(.in-view) {
 
         <div class="input-row-box">
             <div class="input-label-row">
-                <svg style="width:12px;height:12px;fill:currentColor;" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                <svg style="width:13px;height:13px;fill:currentColor;" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
                 <span>Discord Username</span>
             </div>
             <div class="input-group">
                 <input type="text" class="custom-input" id="discordUsername" value="itzmrolas" readonly />
-                <button class="copy-btn" id="copyBtn">Copy</button>
+                <button type="button" class="copy-btn" id="copyBtn">Copy</button>
             </div>
         </div>
     </div>
@@ -947,108 +1137,160 @@ document.addEventListener("selectstart", (e) => {
     if (!e.target.closest || !e.target.closest("input")) e.preventDefault();
 });
 
-const donationsAccordion = document.getElementById("donationsAccordion");
-const donationsToggle = document.getElementById("donationsToggle");
-
-function toggleDonations() {
-    const open = donationsAccordion.classList.toggle("active");
-    donationsToggle.setAttribute("aria-expanded", open ? "true" : "false");
-}
-
-donationsToggle.addEventListener("click", toggleDonations);
-donationsToggle.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggleDonations();
-    }
-});
-
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- Copy buttons ---------- */
-const CHECK_SVG = '<svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>';
+/* ---------- Theme Toggle ---------- */
+(function () {
+    const btn = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
 
-function wireCopy(btn, input) {
-    let resetTimer;
+    function syncMeta() {
+        if (!metaTheme) return;
+        metaTheme.setAttribute("content", root.getAttribute("data-theme") === "dark" ? "#140f0c" : "#ebe2da");
+    }
 
-    const done = () => {
-        clearTimeout(resetTimer);
-        btn.classList.remove("copied");
-        void btn.offsetWidth; /* restart the animation if it is clicked again */
-        btn.innerHTML = CHECK_SVG + "<span>Copied</span>";
-        btn.classList.add("copied");
-        resetTimer = setTimeout(() => {
-            btn.classList.remove("copied");
-            btn.textContent = "Copy";
-        }, 2000);
-    };
-
-    const fallback = () => {
-        input.select();
-        try {
-            if (document.execCommand("copy")) done();
-        } catch (e) { /* selection stays highlighted so it can be copied by hand */ }
-    };
+    syncMeta();
+    if (!btn) return;
 
     btn.addEventListener("click", () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(input.value).then(done).catch(fallback);
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+            root.removeAttribute("data-theme");
+            try { localStorage.setItem("theme", "light"); } catch (e) {}
         } else {
-            fallback();
+            root.setAttribute("data-theme", "dark");
+            try { localStorage.setItem("theme", "dark"); } catch (e) {}
         }
+        syncMeta();
     });
-}
+})();
 
-wireCopy(document.getElementById("copyBtn"), document.getElementById("discordUsername"));
-wireCopy(document.getElementById("copyBankBtn"), document.getElementById("bankAccount"));
-
-/* ---------- Loading screen ---------- */
+/* ---------- Loading Screen ---------- */
 (function () {
     const root = document.documentElement;
-    const MIN_SKELETON_MS = 0; /* keep the blank frame on screen at least this long */
     let finished = false;
-
     function finish() {
         if (finished) return;
         finished = true;
         root.classList.remove("is-loading");
     }
-
-    function onReady() {
-        setTimeout(finish, Math.max(0, MIN_SKELETON_MS - performance.now()));
-    }
-
-    if (document.readyState === "complete") onReady();
-    else window.addEventListener("load", onReady, { once: true });
+    if (document.readyState === "complete") finish();
+    else window.addEventListener("load", finish, { once: true });
 })();
 
-/* ---------- Scroll animation (items fade up as they scroll into view) ---------- */
+/* ---------- Scroll Reveal ---------- */
+let revealObserver = null;
 (function () {
     if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
-
-    const targets = document.querySelectorAll(
-        "#page .profile-header, #page .description-row, #page .section-label, " +
-        "#page .rows-group > .row-item, #page .donations-accordion, " +
-        "#page .input-row-box, #page .site-footer"
-    );
-
+    const targets = document.querySelectorAll("#page .creator-card, #page .section-card, #page .site-footer");
     targets.forEach((el) => el.classList.add("reveal"));
 
-    const io = new IntersectionObserver((entries) => {
+    revealObserver = new IntersectionObserver((entries) => {
         let i = 0;
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            entry.target.style.setProperty("--d", Math.min(i * 70, 420) + "ms"); /* stagger */
+            entry.target.style.setProperty("--d", Math.min(i * 60, 300) + "ms");
             entry.target.classList.add("in-view");
-            io.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
             i++;
         });
-    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+    }, { threshold: 0.08 });
 
-    targets.forEach((el) => io.observe(el));
+    targets.forEach((el) => revealObserver.observe(el));
 })();
 
-/* ===== Snow ===== */
+/* ---------- Ko-fi Tabs Filtering ---------- */
+(function () {
+    const tabsBar = document.querySelector(".kofi-tabs-bar");
+    const tabs = document.querySelectorAll(".kofi-tab");
+    const sectionCards = document.querySelectorAll(".section-card");
+
+    if (!tabsBar) return;
+
+    tabsBar.addEventListener("click", (e) => {
+        const tab = e.target.closest(".kofi-tab");
+        if (!tab) return;
+
+        const filter = tab.getAttribute("data-filter");
+
+        tabs.forEach((t) => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+
+        sectionCards.forEach((card) => {
+            const match = filter === "all" || card.getAttribute("data-category") === filter;
+            card.classList.toggle("is-hidden", !match);
+            if (match) {
+                card.classList.add("in-view");
+                card.style.opacity = "1";
+                if (revealObserver) revealObserver.unobserve(card);
+            }
+        });
+    });
+})();
+
+/* ---------- Donations Accordion ---------- */
+(function () {
+    const donationsAccordion = document.getElementById("donationsAccordion");
+    const donationsToggle = document.getElementById("donationsToggle");
+    if (!donationsAccordion || !donationsToggle) return;
+
+    function toggleDonations() {
+        const open = donationsAccordion.classList.toggle("active");
+        donationsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    donationsToggle.addEventListener("click", toggleDonations);
+    donationsToggle.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleDonations();
+        }
+    });
+})();
+
+/* ---------- Copy Buttons ---------- */
+(function () {
+    const CHECK_SVG = '<svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>';
+
+    function wireCopy(btn, input) {
+        if (!btn || !input) return;
+        let resetTimer;
+        const done = () => {
+            clearTimeout(resetTimer);
+            btn.innerHTML = CHECK_SVG + "<span>Copied</span>";
+            btn.classList.add("copied");
+            resetTimer = setTimeout(() => {
+                btn.classList.remove("copied");
+                btn.textContent = "Copy";
+            }, 2000);
+        };
+
+        const fallback = () => {
+            input.select();
+            try {
+                if (document.execCommand("copy")) done();
+            } catch (e) {}
+        };
+
+        btn.addEventListener("click", () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(input.value).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
+        });
+    }
+
+    wireCopy(document.getElementById("copyBtn"), document.getElementById("discordUsername"));
+    wireCopy(document.getElementById("copyBankBtn"), document.getElementById("bankAccount"));
+})();
+
+/* ---------- Subtle Ambient Snow ---------- */
 (function () {
     const canvas = document.getElementById("snow");
     if (!canvas || !canvas.getContext) return;
@@ -1060,22 +1302,22 @@ wireCopy(document.getElementById("copyBankBtn"), document.getElementById("bankAc
     let w = 0, h = 0, flakes = [], last = 0, time = 0;
 
     function makeFlake(anyHeight) {
-        const r = rand(0.8, 3.2);
+        const r = rand(1.0, 2.8);
         return {
             r: r,
             x: rand(0, w),
             y: anyHeight ? rand(0, h) : -r,
-            speed: 18 + r * 12 + rand(0, 12), /* px/second - bigger flakes fall faster */
-            sway: rand(8, 26),
-            freq: rand(0.4, 1.1),
+            speed: 14 + r * 10 + rand(0, 10),
+            sway: rand(8, 22),
+            freq: rand(0.4, 1.0),
             phase: rand(0, TAU),
-            alpha: 0.35 + (r / 3.2) * 0.55
+            alpha: 0.14 + (r / 2.8) * 0.16
         };
     }
 
     function draw() {
         ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#c79671";
         for (const f of flakes) {
             const x = f.x + Math.sin(f.phase + time * f.freq) * f.sway;
             ctx.globalAlpha = f.alpha;
@@ -1094,12 +1336,12 @@ wireCopy(document.getElementById("copyBankBtn"), document.getElementById("bankAc
         canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const count = Math.max(40, Math.min(160, Math.round((w * h) / 12000)));
+        const count = Math.max(30, Math.min(110, Math.round((w * h) / 16000)));
         while (flakes.length < count) flakes.push(makeFlake(true));
         flakes.length = Math.min(flakes.length, count);
         flakes.forEach((f) => { if (f.x > w) f.x = rand(0, w); });
 
-        if (prefersReducedMotion) draw(); /* static snow, no movement */
+        if (prefersReducedMotion) draw();
     }
 
     function step(ts) {
