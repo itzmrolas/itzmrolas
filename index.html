@@ -53,6 +53,7 @@
     --accent-red: #dc2626;
     --accent-green: #16a34a;
     --accent-teal: #008080;
+    --accent-orange: #f5a623;
 
     --shadow-card: 0 4px 20px rgba(42, 26, 14, 0.07);
     --shadow-nav: 0 1px 6px rgba(42, 26, 14, 0.08);
@@ -85,6 +86,7 @@ html[data-theme="dark"] {
     --accent-red: #f87171;
     --accent-green: #4ade80;
     --accent-teal: #2dd4bf;
+    --accent-orange: #fbbf24;
 
     --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.45);
     --shadow-nav: 0 1px 8px rgba(0, 0, 0, 0.55);
@@ -607,6 +609,16 @@ html[data-theme="dark"] .icon-moon {
     color: var(--accent-teal);
 }
 
+.price-chip.chip-orange {
+    background: rgba(245, 166, 35, 0.16);
+    color: var(--accent-orange);
+}
+
+.price-chip.chip-red {
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+}
+
 .project-btn {
     border-left: 4px solid var(--kofi-accent);
 }
@@ -617,6 +629,110 @@ html[data-theme="dark"] .icon-moon {
 
 .project-btn.project-teal:hover {
     border-color: var(--accent-teal);
+}
+
+.project-btn.project-orange {
+    border-left-color: var(--accent-orange);
+}
+
+.project-btn.project-orange:hover {
+    border-color: var(--accent-orange);
+}
+
+.project-btn.project-red {
+    border-left-color: #dc2626;
+}
+
+.project-btn.project-red:hover {
+    border-color: #dc2626;
+}
+
+/* ---------- Unfolding project cards ---------- */
+.project-fold {
+    display: flex;
+    flex-direction: column;
+}
+
+#projSurvival { --proj: #dc2626; }
+#projKuzyniakowo { --proj: var(--accent-orange); }
+
+.project-toggle {
+    cursor: pointer;
+}
+
+.project-fold.active .project-toggle {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.project-fold.active .project-toggle .row-arrow {
+    transform: rotate(90deg);
+    color: var(--proj);
+}
+
+.project-toggle:hover .row-arrow {
+    transform: none;
+}
+
+.project-fold.active .project-toggle:hover .row-arrow {
+    transform: rotate(90deg);
+}
+
+.project-body {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--bg-hover);
+    border: 1px solid var(--border-gray);
+    border-top: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    visibility: hidden;
+    transition: max-height 0.25s ease-in-out, padding 0.25s ease-in-out, visibility 0s linear 0.25s;
+}
+
+.project-fold.active .project-body {
+    max-height: 640px;
+    padding: 14px 16px 16px;
+    visibility: visible;
+    transition: max-height 0.25s ease-in-out, padding 0.25s ease-in-out, visibility 0s;
+}
+
+.project-fold.active .project-toggle,
+.project-fold.active .project-body {
+    border-color: var(--proj);
+}
+
+.project-fold.active .project-body {
+    border-left-width: 4px;
+}
+
+.project-note {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.project-desc {
+    font-size: 0.94rem;
+    line-height: 1.7;
+    color: var(--text-normal);
+}
+
+.project-ended {
+    color: var(--accent-red);
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 10px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
+    text-align: center;
 }
 
 /* ---------- Support & Contact ---------- */
@@ -1034,32 +1150,75 @@ html.js .reveal:not(.in-view) {
     <div class="section-card" data-category="projects">
         <div class="section-label">Projects</div>
         <div class="rows-group">
-            <a class="row-item project-btn" href="https://itzmrolas.eu/aternos" target="_blank" rel="noopener noreferrer">
+            <div class="project-fold" id="projSurvival">
+            <div class="row-item project-btn project-red project-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="projSurvivalBody">
                 <div class="row-left">
                     <img src="favicon.png" alt="Minecraft Survival" class="project-icon">
                     <div class="project-info">
                         <span class="project-title">Minecraft Survival</span>
                         <div class="project-badges">
-                            <span class="price-chip">Started November 1st</span>
+                            <span class="price-chip chip-red">Started November 1st</span>
                         </div>
                     </div>
                 </div>
                 <span class="row-arrow">&#x276F;</span>
-            </a>
+            </div>
+            <div class="project-body" id="projSurvivalBody">
+                <div class="project-note">itzmrolas SMP</div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                    <div class="input-label-row">
+                        <svg style="width:12px;height:12px;fill:currentColor;" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/></svg>
+                        <span>Server IP</span>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" class="custom-input" id="serverIp" value="mc.itzmrolas.eu" readonly />
+                        <button class="copy-btn" id="copyIpBtn">Copy</button>
+                    </div>
+                </div>
+                <a class="row-item" href="https://discord.gg/HHQgBwKASf" target="_blank" rel="noopener noreferrer">
+                    <div class="row-left">
+                        <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        <span>Discord</span>
+                    </div>
+                    <span class="row-arrow">&#x276F;</span>
+                </a>
+                <a class="nested-donation-link" href="https://itzmrolas.eu/aternos" target="_blank" rel="noopener noreferrer">
+                    <span>Open full page</span>
+                    <span class="row-arrow">&#x276F;</span>
+                </a>
+            </div>
+        </div>
 
-            <a class="row-item project-btn" href="https://itzmrolas.eu/kuzyniakowo" target="_blank" rel="noopener noreferrer">
+            <div class="project-fold" id="projKuzyniakowo">
+            <div class="row-item project-btn project-orange project-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="projKuzyniakowoBody">
                 <div class="row-left">
                     <img src="icon.png" alt="Kuzyniakowo" class="project-icon">
                     <div class="project-info">
                         <span class="project-title">Kuzyniakowo</span>
                         <div class="project-badges">
-                            <span class="price-chip">Started August 16th</span>
-                            <span class="price-chip chip-ended">Ended November 1st</span>
+                            <span class="price-chip chip-orange">Started August 16th</span>
+                            <span class="price-chip chip-orange">Ended November 1st</span>
                         </div>
                     </div>
                 </div>
                 <span class="row-arrow">&#x276F;</span>
-            </a>
+            </div>
+            <div class="project-body" id="projKuzyniakowoBody">
+                <p class="project-desc">Kuzyniakowo is a Minecraft Server I started with my cousins August 16th. We have a few features like /casino, /bank or simple voicechat. The server is in adventure but you can build too! If you want to buy a plot or house just contact us in the Discord linked below.</p>
+                <div class="project-ended">This Project has ended</div>
+                <a class="row-item" href="https://discord.gg/HHQgBwKASf" target="_blank" rel="noopener noreferrer">
+                    <div class="row-left">
+                        <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                        <span>Discord Server</span>
+                    </div>
+                    <span class="row-arrow">&#x276F;</span>
+                </a>
+                <a class="nested-donation-link" href="https://itzmrolas.eu/kuzyniakowo" target="_blank" rel="noopener noreferrer">
+                    <span>Open full page</span>
+                    <span class="row-arrow">&#x276F;</span>
+                </a>
+            </div>
+        </div>
 
             <a class="row-item project-btn project-teal" href="https://htmlos.itzmrolas.eu" target="_blank" rel="noopener noreferrer">
                 <div class="row-left">
@@ -1253,6 +1412,27 @@ let revealObserver = null;
     });
 })();
 
+/* ---------- Unfolding Projects ---------- */
+(function () {
+    document.querySelectorAll(".project-fold").forEach((fold) => {
+        const toggle = fold.querySelector(".project-toggle");
+        if (!toggle) return;
+
+        function flip() {
+            const open = fold.classList.toggle("active");
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+
+        toggle.addEventListener("click", flip);
+        toggle.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                flip();
+            }
+        });
+    });
+})();
+
 /* ---------- Copy Buttons ---------- */
 (function () {
     const CHECK_SVG = '<svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>';
@@ -1288,6 +1468,7 @@ let revealObserver = null;
 
     wireCopy(document.getElementById("copyBtn"), document.getElementById("discordUsername"));
     wireCopy(document.getElementById("copyBankBtn"), document.getElementById("bankAccount"));
+    wireCopy(document.getElementById("copyIpBtn"), document.getElementById("serverIp"));
 })();
 
 /* ---------- Subtle Ambient Snow ---------- */
