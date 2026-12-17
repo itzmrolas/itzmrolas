@@ -33,7 +33,6 @@
     --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
-    /* Olivier Larose-style smooth cubic-beziers */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-smooth: cubic-bezier(0.76, 0, 0.24, 1);
     --ease-spring: cubic-bezier(0.33, 1, 0.68, 1);
@@ -61,7 +60,6 @@ body {
     line-height: 1.5;
 }
 
-/* Subtle film grain overlay */
 body::before {
     content: "";
     position: fixed;
@@ -88,9 +86,9 @@ button {
     background: none;
     border: none;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
-/* ---------- Scroll Mask Reveal Utility ---------- */
 .mask-wrap {
     overflow: hidden;
     display: inline-block;
@@ -110,7 +108,6 @@ button {
     opacity: 1;
 }
 
-/* ---------- Compact Top Navigation ---------- */
 .site-nav {
     position: fixed;
     top: 0;
@@ -167,7 +164,6 @@ button {
     color: var(--text-muted);
 }
 
-/* Perspective text-roll link animation */
 .roll-link {
     position: relative;
     display: inline-block;
@@ -192,7 +188,6 @@ button {
     transform: translateY(-100%);
 }
 
-/* ---------- Layout Container ---------- */
 .container {
     width: 100%;
     max-width: 1360px;
@@ -200,7 +195,6 @@ button {
     padding: 0 clamp(20px, 5vw, 56px);
 }
 
-/* ---------- Hero / Oversized Editorial Intro ---------- */
 .hero {
     min-height: 92vh;
     display: flex;
@@ -334,7 +328,6 @@ button {
     border-color: var(--text);
 }
 
-/* ---------- Section Headers ---------- */
 .section-block {
     padding: clamp(80px, 12vw, 148px) 0;
     border-bottom: 1px solid var(--border);
@@ -356,7 +349,6 @@ button {
     line-height: 1.05;
 }
 
-/* ---------- Projects (Editorial List) ---------- */
 .project-list {
     border-top: 1px solid var(--border);
 }
@@ -367,7 +359,6 @@ button {
     overflow: hidden;
 }
 
-/* Animated line draw on hover */
 .project-item::after {
     content: "";
     position: absolute;
@@ -481,19 +472,12 @@ button {
     color: var(--accent);
 }
 
-/* Expandable Project Panel */
 .project-panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.6s var(--ease-smooth);
+    display: none;
 }
 
 .project-item.is-open .project-panel {
-    grid-template-rows: 1fr;
-}
-
-.project-panel-inner {
-    overflow: hidden;
+    display: block;
 }
 
 .project-panel-content {
@@ -502,14 +486,6 @@ button {
     grid-template-columns: 1.2fr 1fr;
     gap: 40px;
     align-items: start;
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.45s ease 0.1s, transform 0.55s var(--ease-smooth) 0.1s;
-}
-
-.project-item.is-open .project-panel-content {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .project-desc {
@@ -540,7 +516,6 @@ button {
     gap: 12px;
 }
 
-/* ---------- Channels / Social Index ---------- */
 .social-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -609,7 +584,6 @@ button {
     color: var(--accent);
 }
 
-/* ---------- Support & Contact ---------- */
 .contact-layout {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
@@ -718,14 +692,15 @@ button {
 
 .copy-btn {
     flex: none;
-    padding: 6px 14px;
+    padding: 8px 16px;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     border: 1px solid var(--border-strong);
     color: var(--text);
-    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    background: var(--bg-elevated);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .copy-btn:hover {
@@ -739,7 +714,6 @@ button {
     color: var(--bg);
 }
 
-/* ---------- Footer ---------- */
 .site-footer {
     padding: 40px 0 56px;
     display: flex;
@@ -758,7 +732,6 @@ button {
     color: var(--text);
 }
 
-/* ---------- Scroll Reveal ---------- */
 .reveal {
     opacity: 0;
     transform: translateY(36px);
@@ -770,7 +743,6 @@ button {
     transform: translateY(0);
 }
 
-/* Staggered social cards reveal */
 .social-grid .social-card {
     opacity: 0;
     transform: translateY(28px);
@@ -789,193 +761,190 @@ button {
 .social-grid.in-view .social-card:nth-child(5) { transition-delay: 0.24s; }
 .social-grid.in-view .social-card:nth-child(6) { transition-delay: 0.29s; }
 
-/* ---------- Tablet / Small Desktop ---------- */
-@media (max-width: 960px) {
-    .hero-bottom {
+/* ==========================================================================
+   PHONE VERSION (Activated on phone viewports via CSS & body.phone-ui)
+   ========================================================================== */
+body.phone-ui .site-nav {
+    padding: 12px 16px;
+    padding-top: calc(12px + env(safe-area-inset-top));
+    background: #141311;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.phone-ui .nav-links {
+    gap: 14px;
+    font-size: 0.68rem;
+}
+
+body.phone-ui .container {
+    padding: 0 16px;
+}
+
+body.phone-ui .hero {
+    min-height: auto;
+    padding-top: 84px;
+    padding-bottom: 32px;
+    gap: 20px;
+}
+
+body.phone-ui .hero-title-wrap {
+    margin: 12px 0;
+}
+
+body.phone-ui .hero-title {
+    font-size: 3.35rem;
+    line-height: 0.95;
+}
+
+body.phone-ui .hero-bottom {
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+body.phone-ui .hero-lead {
+    font-size: 0.95rem;
+}
+
+body.phone-ui .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body.phone-ui .hero-actions .btn-editorial {
+    width: 100%;
+    justify-content: space-between;
+    padding: 14px 16px;
+    font-size: 0.75rem;
+}
+
+body.phone-ui .section-block {
+    padding: 44px 0;
+}
+
+body.phone-ui .section-header {
+    margin-bottom: 20px;
+}
+
+body.phone-ui .section-title {
+    font-size: 1.65rem;
+}
+
+body.phone-ui .project-list:hover .project-item:not(:hover) .project-row {
+    opacity: 1;
+}
+
+body.phone-ui .project-row {
+    padding: 18px 0;
+    grid-template-columns: 28px 1fr auto;
+    gap: 10px;
+}
+
+body.phone-ui .project-row:hover {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+body.phone-ui .project-meta {
+    display: none;
+}
+
+body.phone-ui .project-name {
+    font-size: 1.45rem;
+    line-height: 1.1;
+}
+
+body.phone-ui .project-panel-content {
+    padding: 0 0 22px 0;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+body.phone-ui .inline-links {
+    flex-direction: column;
+    gap: 8px;
+}
+
+body.phone-ui .inline-links .btn-editorial {
+    width: 100%;
+    justify-content: space-between;
+    padding: 13px 16px;
+}
+
+body.phone-ui .social-grid {
+    grid-template-columns: 1fr;
+}
+
+body.phone-ui .social-card {
+    min-height: 76px;
+    padding: 16px;
+}
+
+body.phone-ui .social-name {
+    font-size: 1.25rem;
+}
+
+body.phone-ui .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+body.phone-ui .support-links {
+    margin-bottom: 0;
+}
+
+body.phone-ui .support-link-row {
+    padding: 16px 0;
+    font-size: 1.15rem;
+}
+
+body.phone-ui .support-link-row span:last-child {
+    font-size: 0.7rem;
+}
+
+body.phone-ui .copy-fields {
+    gap: 16px;
+}
+
+body.phone-ui .copy-row {
+    gap: 8px;
+}
+
+body.phone-ui .copy-input {
+    font-size: 0.82rem;
+}
+
+body.phone-ui .copy-btn {
+    padding: 10px 14px;
+    font-size: 0.72rem;
+}
+
+body.phone-ui .site-footer {
+    padding: 24px 0 calc(32px + env(safe-area-inset-bottom));
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .hero-bottom,
+    .project-panel-content,
+    .contact-layout {
         grid-template-columns: 1fr;
     }
     .project-row {
-        grid-template-columns: 44px 1fr auto;
+        grid-template-columns: 32px 1fr auto;
+        gap: 12px;
     }
     .project-meta {
         display: none;
     }
     .project-panel-content {
-        padding: 0 0 36px 0;
-        grid-template-columns: 1fr;
-    }
-    .social-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .contact-layout {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ---------- Dedicated Phone Version ---------- */
-@media (max-width: 768px) {
-    .site-nav {
-        padding: 14px 16px;
-        padding-top: calc(14px + env(safe-area-inset-top));
-    }
-
-    .nav-links {
-        gap: 14px;
-        font-size: 0.66rem;
-    }
-
-    .container {
-        padding: 0 18px;
-    }
-
-    .hero {
-        min-height: auto;
-        padding-top: 92px;
-        padding-bottom: 36px;
-        gap: 24px;
-    }
-
-    .hero-meta {
-        font-size: 0.65rem;
-        gap: 8px;
-    }
-
-    .hero-title-wrap {
-        margin: 16px 0;
-    }
-
-    .hero-title {
-        font-size: clamp(2.85rem, 16.5vw, 4.4rem);
-        line-height: 0.95;
-        letter-spacing: -0.04em;
-    }
-
-    .hero-bottom {
-        gap: 20px;
-    }
-
-    .hero-lead {
-        font-size: 0.96rem;
-        line-height: 1.55;
-    }
-
-    .hero-actions {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
-        width: 100%;
-    }
-
-    .hero-actions .btn-editorial {
-        justify-content: center;
-        padding: 12px 8px;
-        font-size: 0.66rem;
-        letter-spacing: 0.04em;
-    }
-
-    .section-block {
-        padding: 56px 0;
-    }
-
-    .section-header {
-        margin-bottom: 24px;
-    }
-
-    .project-row {
-        padding: 20px 0;
-        grid-template-columns: 28px 1fr auto;
-        gap: 12px;
-    }
-
-    .project-row:hover {
-        padding-left: 0;
-        padding-right: 0;
-    }
-
-    .project-num {
-        font-size: 0.7rem;
-    }
-
-    .project-name {
-        font-size: clamp(1.35rem, 6.8vw, 2rem);
-        line-height: 1.08;
-        word-break: break-word;
-    }
-
-    .project-arrow {
-        font-size: 1.15rem;
-    }
-
-    .project-panel-content {
         padding: 0 0 24px 0;
-        gap: 20px;
     }
-
-    .project-desc {
-        font-size: 0.92rem;
-        line-height: 1.6;
-    }
-
-    .inline-links {
-        gap: 8px;
-    }
-
-    .inline-links .btn-editorial {
-        flex: 1 1 auto;
-        justify-content: center;
-        padding: 11px 14px;
-    }
-
     .social-grid {
         grid-template-columns: 1fr;
-    }
-
-    .social-card {
-        min-height: 92px;
-        padding: 18px 20px;
-        gap: 10px;
-    }
-
-    .social-name {
-        font-size: 1.35rem;
-    }
-
-    .support-link-row {
-        padding: 16px 0;
-        font-size: 1.15rem;
-        gap: 12px;
-    }
-
-    .support-link-row span:last-child {
-        font-size: 0.68rem;
-        text-align: right;
-        word-break: break-word;
-    }
-
-    .copy-fields {
-        gap: 18px;
-    }
-
-    .copy-input {
-        font-size: 0.8rem;
-    }
-
-    .copy-btn {
-        padding: 8px 12px;
-    }
-
-    .site-footer {
-        padding: 28px 0 calc(36px + env(safe-area-inset-bottom));
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        font-size: 0.68rem;
-    }
-}
-
-@media (max-width: 560px) {
-    .nav-links a:nth-child(2) {
-        display: none;
     }
 }
 
@@ -990,7 +959,6 @@ button {
 </head>
 <body>
 
-<!-- Compact Navigation -->
 <header class="site-nav">
     <a href="#top" class="nav-brand">
         <img src="pfp.png" alt="itzmrolas">
@@ -1005,7 +973,6 @@ button {
 
 <main id="top">
 
-    <!-- Oversized Typographic Introduction -->
     <section class="container hero">
         <div class="hero-meta">
             <span><span class="hero-meta-dot"></span>Editor &amp; Content Creator</span>
@@ -1030,11 +997,9 @@ button {
         </div>
     </section>
 
-    <!-- Projects -->
     <section class="container section-block" id="projects">
         <div class="project-list">
 
-            <!-- Project 01 -->
             <div class="project-item reveal">
                 <button type="button" class="project-row" aria-expanded="false" aria-controls="panel-survival">
                     <span class="project-num">01</span>
@@ -1046,30 +1011,27 @@ button {
                     <span class="project-arrow">→</span>
                 </button>
                 <div class="project-panel" id="panel-survival">
-                    <div class="project-panel-inner">
-                        <div class="project-panel-content">
-                            <div>
-                                <p class="project-desc">itzmrolas SMP — Active survival server. Copy the IP below to join directly or connect with the community on Discord.</p>
+                    <div class="project-panel-content">
+                        <div>
+                            <p class="project-desc">itzmrolas SMP — Active survival server. Copy the IP below to join directly or connect with the community on Discord.</p>
+                        </div>
+                        <div class="project-controls">
+                            <div class="copy-field">
+                                <span class="copy-label">Server IP</span>
+                                <div class="copy-row">
+                                    <input type="text" class="copy-input" id="serverIp" value="mc.itzmrolas.eu" readonly>
+                                    <button type="button" class="copy-btn" data-copy="serverIp">Copy</button>
+                                </div>
                             </div>
-                            <div class="project-controls">
-                                <div class="copy-field">
-                                    <span class="copy-label">Server IP</span>
-                                    <div class="copy-row">
-                                        <input type="text" class="copy-input" id="serverIp" value="mc.itzmrolas.eu" readonly>
-                                        <button type="button" class="copy-btn" data-copy="serverIp">Copy</button>
-                                    </div>
-                                </div>
-                                <div class="inline-links">
-                                    <a href="https://discord.gg/HHQgBwKASf" target="_blank" rel="noopener noreferrer" class="btn-editorial">Discord ↗</a>
-                                    <a href="https://itzmrolas.eu/aternos" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-accent">Open full page ↗</a>
-                                </div>
+                            <div class="inline-links">
+                                <a href="https://discord.gg/HHQgBwKASf" target="_blank" rel="noopener noreferrer" class="btn-editorial">Discord ↗</a>
+                                <a href="https://itzmrolas.eu/aternos" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-accent">Open full page ↗</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Project 02 -->
             <div class="project-item reveal">
                 <button type="button" class="project-row" aria-expanded="false" aria-controls="panel-kuzyniakowo">
                     <span class="project-num">02</span>
@@ -1081,24 +1043,21 @@ button {
                     <span class="project-arrow">→</span>
                 </button>
                 <div class="project-panel" id="panel-kuzyniakowo">
-                    <div class="project-panel-inner">
-                        <div class="project-panel-content">
-                            <div>
-                                <p class="project-desc">Kuzyniakowo is a Minecraft Server I started with my cousins August 16th. We have a few features like /casino, /bank or simple voicechat. The server is in adventure but you can build too! If you want to buy a plot or house just contact us in the Discord linked below.</p>
-                                <div class="project-ended-note">This Project has ended</div>
-                            </div>
-                            <div class="project-controls">
-                                <div class="inline-links">
-                                    <a href="https://discord.gg/HHQgBwKASf" target="_blank" rel="noopener noreferrer" class="btn-editorial">Discord Server ↗</a>
-                                    <a href="https://itzmrolas.eu/kuzyniakowo" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-accent">Open full page ↗</a>
-                                </div>
+                    <div class="project-panel-content">
+                        <div>
+                            <p class="project-desc">Kuzyniakowo is a Minecraft Server I started with my cousins August 16th. We have a few features like /casino, /bank or simple voicechat. The server is in adventure but you can build too! If you want to buy a plot or house just contact us in the Discord linked below.</p>
+                            <div class="project-ended-note">This Project has ended</div>
+                        </div>
+                        <div class="project-controls">
+                            <div class="inline-links">
+                                <a href="https://discord.gg/HHQgBwKASf" target="_blank" rel="noopener noreferrer" class="btn-editorial">Discord Server ↗</a>
+                                <a href="https://itzmrolas.eu/kuzyniakowo" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-accent">Open full page ↗</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Project 03 -->
             <div class="project-item reveal">
                 <a href="https://htmlos.itzmrolas.eu" target="_blank" rel="noopener noreferrer" class="project-row">
                     <span class="project-num">03</span>
@@ -1114,7 +1073,6 @@ button {
         </div>
     </section>
 
-    <!-- Channels & Socials -->
     <section class="container section-block" id="channels">
         <div class="section-header">
             <h2 class="section-title">Channels &amp; Socials</h2>
@@ -1148,7 +1106,6 @@ button {
         </div>
     </section>
 
-    <!-- Support & Contact -->
     <section class="container section-block" id="support">
         <div class="section-header">
             <h2 class="section-title">Support &amp; Contact</h2>
@@ -1203,7 +1160,6 @@ button {
 
 </main>
 
-<!-- Footer -->
 <footer class="container site-footer">
     <a href="mailto:aleksanderswigost@gmail.com">aleksanderswigost@gmail.com</a>
     <a href="https://itzmrolas.eu/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
@@ -1213,14 +1169,16 @@ button {
 (function () {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* ---------- Hero Entrance Animation ---------- */
-    requestAnimationFrame(() => {
-        setTimeout(() => {
-            document.body.classList.add("hero-ready");
-        }, 60);
-    });
+    function syncPhoneMode() {
+        const isPhone = window.innerWidth <= 768 || /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
+        document.body.classList.toggle("phone-ui", isPhone);
+    }
 
-    /* ---------- Scroll Reveal (with Stagger) ---------- */
+    syncPhoneMode();
+    window.addEventListener("resize", syncPhoneMode);
+
+    document.body.classList.add("hero-ready");
+
     const reveals = document.querySelectorAll(".reveal");
     if (!prefersReduced && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver((entries) => {
@@ -1230,29 +1188,48 @@ button {
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.05 });
         reveals.forEach((el) => observer.observe(el));
     } else {
         reveals.forEach((el) => el.classList.add("in-view"));
     }
 
-    /* ---------- Expandable Project Rows ---------- */
     document.querySelectorAll(".project-item").forEach((item) => {
         const btn = item.querySelector("button.project-row");
         if (!btn) return;
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
             const open = item.classList.toggle("is-open");
             btn.setAttribute("aria-expanded", open ? "true" : "false");
         });
     });
 
-    /* ---------- Copy Buttons ---------- */
+    function copyTextFallback(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+            document.execCommand("copy");
+        } catch (err) {}
+        document.body.removeChild(ta);
+    }
+
     document.querySelectorAll(".copy-btn").forEach((btn) => {
         let timer;
-        btn.addEventListener("click", () => {
-            const input = document.getElementById(btn.getAttribute("data-copy"));
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const targetId = btn.getAttribute("data-copy");
+            const input = document.getElementById(targetId);
             if (!input) return;
 
+            const value = input.value;
             const done = () => {
                 clearTimeout(timer);
                 btn.textContent = "Copied";
@@ -1263,15 +1240,13 @@ button {
                 }, 1800);
             };
 
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(input.value).then(done).catch(() => {
-                    input.select();
-                    document.execCommand("copy");
+            if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(value).then(done).catch(() => {
+                    copyTextFallback(value);
                     done();
                 });
             } else {
-                input.select();
-                document.execCommand("copy");
+                copyTextFallback(value);
                 done();
             }
         });
@@ -1281,4 +1256,3 @@ button {
 
 </body>
 </html>
-```[cite: 1]
