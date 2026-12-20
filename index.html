@@ -328,7 +328,8 @@ button {
 
 .section-block {
     scroll-margin-top: 72px;
-    padding: clamp(80px, 12vw, 148px) 0;
+    padding-top: clamp(80px, 12vw, 148px);
+    padding-bottom: clamp(80px, 12vw, 148px);
     border-bottom: 1px solid var(--border);
 }
 
@@ -772,7 +773,8 @@ body.phone-ui .support-grid {
 }
 
 .site-footer {
-    padding: 40px 0 56px;
+    padding-top: 40px;
+    padding-bottom: 56px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -832,8 +834,8 @@ body.phone-ui .site-nav {
     right: 0;
     padding-top: calc(14px + max(12px, env(safe-area-inset-top)));
     padding-bottom: 14px;
-    padding-left: calc(16px + max(18px, env(safe-area-inset-left)));
-    padding-right: calc(16px + max(18px, env(safe-area-inset-right)));
+    padding-left: calc(4px + max(18px, env(safe-area-inset-left)));
+    padding-right: calc(4px + max(18px, env(safe-area-inset-right)));
     background: #141311;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -893,7 +895,8 @@ body.phone-ui .hero-actions .btn-editorial {
 
 body.phone-ui .section-block {
     scroll-margin-top: 72px;
-    padding: 40px 0;
+    padding-top: 40px;
+    padding-bottom: 40px;
 }
 
 body.phone-ui .section-header {
@@ -994,7 +997,8 @@ body.phone-ui .copy-btn {
 }
 
 body.phone-ui .site-footer {
-    padding: 24px 0 calc(36px + env(safe-area-inset-bottom));
+    padding-top: 24px;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
