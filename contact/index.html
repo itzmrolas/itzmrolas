@@ -330,6 +330,15 @@ button {
 @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Phone menu: keep every link whole */
+@media (max-width: 768px) {
+    body .site-nav.site-nav { gap: 12px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+    .site-nav .nav-brand { flex: none; }
+    .site-nav .nav-brand span { display: none; }
+    body .site-nav .nav-links { flex: 1; min-width: 0; justify-content: space-between; gap: 8px; overflow-x: auto; scrollbar-width: none; font-size: clamp(0.5rem, 2.5vw, 0.72rem); letter-spacing: 0.04em; }
+    body .nav-links .roll-link { flex: none; white-space: nowrap; }
+}
 </style>
 </head>
 <body>
