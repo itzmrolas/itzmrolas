@@ -2,413 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>itzmrolas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact itzmrolas</title>
 <meta name="description" content="Need help with video editing, websites or something creative? Get in touch with itzmrolas.">
-<meta name="theme-color" content="#141311">
-
-<link rel="icon" type="image/png" href="../favicon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
-:root {
-    --bg: #141311;
-    --bg-elevated: #1c1a17;
-    --border: rgba(235, 229, 220, 0.12);
-    --border-strong: rgba(235, 229, 220, 0.28);
-
-    --text: #ebe5dc;
-    --text-muted: #8e877e;
-    --accent: #d2a17c;
-
-    --font-display: 'Syne', sans-serif;
-    --font-serif: 'Instrument Serif', serif;
-    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-
-    --ease-smooth: cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-html {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    background-color: var(--bg);
-    line-height: 1.5;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-::selection { background: var(--text); color: var(--bg); }
-
-a { color: inherit; text-decoration: none; }
-
-button {
-    font-family: inherit;
-    color: inherit;
-    background: none;
-    border: none;
-    cursor: pointer;
-    touch-action: manipulation;
-}
-
-/* Nav (same as main page) */
-.site-nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 500;
-    padding: 20px clamp(20px, 5vw, 56px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #141311;
-    border-bottom: 1px solid var(--border);
-}
-
-.nav-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: -0.02em;
-}
-
-.nav-brand img {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid var(--border-strong);
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.nav-brand:hover img { transform: rotate(360deg) scale(1.08); }
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: clamp(16px, 3vw, 36px);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-}
-
-.roll-link {
-    position: relative;
-    display: inline-block;
-    overflow: hidden;
-    height: 1.25em;
-    line-height: 1.25em;
-}
-
-.roll-link span {
-    display: block;
-    transition: transform 0.45s var(--ease-smooth), color 0.3s ease;
-}
-
-.roll-link span:last-child {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    color: var(--text);
-}
-
-.roll-link:hover span { transform: translateY(-100%); }
-
-
-.container {
-    width: 100%;
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: 0 clamp(20px, 5vw, 56px);
-}
-
-/* Page */
-.contact-hero {
-    padding-top: 136px;
-    padding-bottom: clamp(56px, 8vw, 104px);
-    border-bottom: 1px solid var(--border);
-}
-
-.contact-meta {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-}
-
-.contact-title {
-    margin: 48px 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(3.4rem, 13vw, 11rem);
-    font-weight: 800;
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-    text-transform: lowercase;
-}
-
-.contact-title .serif-italic {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.06em;
-    color: var(--accent);
-}
-
-.contact-body {
-    padding-top: clamp(56px, 8vw, 104px);
-    padding-bottom: clamp(56px, 8vw, 104px);
-    border-bottom: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: clamp(40px, 6vw, 96px);
-}
-
-.contact-lead {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-}
-
-.contact-text {
-    margin-top: 24px;
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--text-muted);
-    max-width: 52ch;
-}
-
-.contact-methods {
-    border-top: 1px solid var(--border);
-    border-left: 1px solid var(--border);
-    align-self: start;
-}
-
-.method {
-    padding: clamp(24px, 3vw, 36px);
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    min-width: 0;
-    transition: background 0.35s ease;
-}
-
-.method:hover { background: var(--bg-elevated); }
-
-.method-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-}
-
-.method-label {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-    display: block;
-}
-
-.copy-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.copy-input {
-    width: 100%;
-    min-width: 0;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--text);
-    font-family: var(--font-mono);
-    font-size: clamp(0.85rem, 1.6vw, 1rem);
-    text-overflow: ellipsis;
-}
-
-.copy-btn {
-    flex: none;
-    padding: 8px 16px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-    background: var(--bg-elevated);
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.copy-btn:hover { background: var(--text); color: var(--bg); }
-
-.copy-btn.is-copied {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--bg);
-}
-
-.contact-outro {
-    margin-top: 20px;
-    color: var(--text);
-}
-
-.site-footer {
-    padding-top: 40px;
-    padding-bottom: 56px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-}
-
-.site-footer a:hover { color: var(--text); }
-
-.reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 1s ease, transform 1.1s var(--ease-smooth);
-}
-
-.reveal.in-view { opacity: 1; transform: translateY(0); }
-
-@media (max-width: 860px) {
-    .contact-body { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 768px) {
-    .site-nav { padding-top: calc(14px + max(12px, env(safe-area-inset-top))); }
-    .contact-hero { padding-top: 120px; }
-    .nav-brand span { display: none; }
-    .nav-links { gap: 12px; font-size: 0.68rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1; transform: none; transition: none; }
-}
+* { margin:0; padding:0; box-sizing:border-box; font-weight:400; }
+body { min-height:100vh; display:grid; place-items:center; padding:clamp(12px,4vw,48px); color:#e6e6e6; font:400 1rem/1.6 "Motiva Sans",Arial,Helvetica,sans-serif; background:#000 url("https://itzmrolas.eu/background.png") center/cover fixed; }
+main { width:100%; max-width:880px; display:grid; grid-template-columns:minmax(0,1fr) 300px; background:#171518eb; }
+.content { padding:36px; }
+h1 { color:#fff; font-size:2.4rem; line-height:1.15; margin-bottom:12px; }
+.lead { color:#9a989c; margin-bottom:28px; }
+.method { background:#0c0a0c; margin-top:8px; padding:16px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.method:hover { background:#222024; }
+.method div { flex:1; min-width:0; overflow-wrap:anywhere; color:#fff; font-size:1.1rem; }
+.method span { display:block; font-size:.85rem; color:#53a4c4; }
+button { font:inherit; font-size:.9rem; border:0; border-radius:2px; padding:9px 22px; background:#2c292f; color:#e6e6e6; cursor:pointer; }
+button:hover { background:#8847ff; color:#fff; }
+.note { margin-top:24px; color:#9a989c; font-size:.9rem; }
+a { color:inherit; text-underline-offset:4px; } a:hover { color:#53a4c4; }
+:focus-visible { outline:2px solid #d866a5; outline-offset:2px; }
+.picture { position:relative; min-height:340px; margin:8px; background:#0c0a0c; border:4px solid; border-image:linear-gradient(135deg,#ff004c,#ff9500,#ffee00,#2bff00,#00e5ff,#3b5bff,#c800ff) 1; display:grid; place-items:center; color:#9a989c; }
+.picture svg { position:absolute; inset:0; width:100%; height:100%; }
+@media (max-width:760px) { main { grid-template-columns:1fr; } .picture { order:-1; min-height:260px; } .content { padding:22px 16px; } }
 </style>
 </head>
 <body>
-
-<header class="site-nav">
-    <a href="https://itzmrolas.eu/" class="nav-brand">
-        <img src="../pfp.png" alt="itzmrolas" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 fill=%27%23d2a17c%27/%3E%3Ctext x=%2712%27 y=%2717%27 font-size=%2714%27 text-anchor=%27middle%27 fill=%27%23141311%27 font-family=%27sans-serif%27%3Ei%3C/text%3E%3C/svg%3E'">
-        <span>itzmrolas</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-        <a href="https://itzmrolas.eu/#projects" class="roll-link"><span>Projects</span><span>Projects</span></a>
-        <a href="https://itzmrolas.eu/#channels" class="roll-link"><span>Channels</span><span>Channels</span></a>
-        <a href="https://itzmrolas.eu/#support" class="roll-link"><span>Support</span><span>Support</span></a>
-        <a href="https://itzmrolas.eu/contact" class="roll-link is-current" aria-current="page"><span>Contact me</span><span>Contact me</span></a>
-    </nav>
-</header>
-
 <main>
-
-    <section class="container contact-hero">
-        <div class="contact-meta">Get in touch</div>
-        <h1 class="contact-title">contact <span class="serif-italic">me.</span></h1>
-    </section>
-
-    <section class="container contact-body">
-        <div class="reveal">
-            <h2 class="contact-lead">Need help with video editing, websites or something creative?</h2>
-            <p class="contact-text">I'm always open to discussing new projects, collaborations, and opportunities. Feel free to reach out using any of the contact methods below. I can also help with minecraft servers and plugins.</p>
-            <p class="contact-text contact-outro">I'll get back to you as soon as possible.<br>Looking forward to hearing from you!</p>
-        </div>
-
-        <div class="contact-methods reveal">
-            <div class="method">
-                <div class="method-top"><span>01</span><a href="mailto:aleksanderswigost@gmail.com">Send ↗</a></div>
-                <div>
-                    <span class="method-label">Email</span>
-                    <div class="copy-row">
-                        <input type="text" class="copy-input" id="emailAddress" value="aleksanderswigost@gmail.com" readonly>
-                        <button type="button" class="copy-btn" data-copy="emailAddress">Copy</button>
-                    </div>
-                </div>
-            </div>
-            <div class="method">
-                <div class="method-top"><span>02</span><span>Discord</span></div>
-                <div>
-                    <span class="method-label">Discord</span>
-                    <div class="copy-row">
-                        <input type="text" class="copy-input" id="discordUsername" value="itzmrolas" readonly>
-                        <button type="button" class="copy-btn" data-copy="discordUsername">Copy</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+  <div class="content">
+    <h1>Contact me</h1>
+    <p class="lead">Need help with video editing, websites or something creative? I can also help with Minecraft servers and plugins.</p>
+    <div class="method">
+      <div><span>Email</span><a href="mailto:aleksanderswigost@gmail.com">aleksanderswigost@gmail.com</a></div>
+      <input type="hidden" id="emailAddress" value="aleksanderswigost@gmail.com">
+      <button type="button" class="copy-btn" data-copy="emailAddress">Copy</button>
+    </div>
+    <div class="method">
+      <div><span>Discord</span>itzmrolas</div>
+      <input type="hidden" id="discordUsername" value="itzmrolas">
+      <button type="button" class="copy-btn" data-copy="discordUsername">Copy</button>
+    </div>
+    <p class="note">I'll get back to you as soon as possible.<br><a href="https://itzmrolas.eu/">Main page</a> &nbsp; <a href="https://itzmrolas.eu/privacy">Privacy policy</a></p>
+  </div>
+  <div class="picture"><svg viewBox='0 0 300 420' preserveAspectRatio='xMidYMid slice' role='img' aria-label='Colorful weapon skin style artwork'><rect width='300' height='420' fill='#0c0a0c'/><polygon points='63,236 80,199 38,252' fill='#0083fd' stroke='#0c0a0c' stroke-width='2'/><polygon points='322,196 308,174 308,223' fill='#38ff32' stroke='#0c0a0c' stroke-width='2'/><polygon points='219,33 188,-5 226,25' fill='#a040ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='207,407 210,416 240,359' fill='#31fb00' stroke='#0c0a0c' stroke-width='2'/><polygon points='298,170 290,175 280,189' fill='#7aff42' stroke='#0c0a0c' stroke-width='2'/><polygon points='229,424 216,367 229,422' fill='#20fe75' stroke='#0c0a0c' stroke-width='2'/><polygon points='237,94 200,59 238,122' fill='#d238ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='109,82 148,32 131,32' fill='#08b3ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='265,446 251,383 271,380' fill='#10e3ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='152,91 170,97 210,57' fill='#5b1bff' stroke='#0c0a0c' stroke-width='2'/><polygon points='197,258 223,251 188,265' fill='#ff2105' stroke='#0c0a0c' stroke-width='2'/><polygon points='297,186 288,224 261,227' fill='#00eb2a' stroke='#0c0a0c' stroke-width='2'/><polygon points='200,186 202,212 156,166' fill='#ff485c' stroke='#0c0a0c' stroke-width='2'/><polygon points='82,179 66,179 66,198' fill='#0cc6ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='236,27 219,-8 252,-6' fill='#7c12ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='197,31 232,39 234,20' fill='#8b28ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='247,164 267,168 286,212' fill='#ffe502' stroke='#0c0a0c' stroke-width='2'/><polygon points='263,259 217,255 262,254' fill='#a1ff11' stroke='#0c0a0c' stroke-width='2'/><polygon points='155,149 92,202 152,205' fill='#6747ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='295,116 289,95 264,82' fill='#ec3700' stroke='#0c0a0c' stroke-width='2'/><polygon points='198,90 204,134 205,148' fill='#ff21e4' stroke='#0c0a0c' stroke-width='2'/><polygon points='-18,299 15,315 -2,343' fill='#09b1ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='74,381 66,341 78,383' fill='#da37ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='299,305 285,363 246,323' fill='#1cfeb9' stroke='#0c0a0c' stroke-width='2'/><polygon points='146,165 97,173 101,169' fill='#fb3dff' stroke='#0c0a0c' stroke-width='2'/><polygon points='13,198 16,221 32,201' fill='#08ff59' stroke='#0c0a0c' stroke-width='2'/><polygon points='52,225 9,211 29,240' fill='#0dabff' stroke='#0c0a0c' stroke-width='2'/><polygon points='236,253 240,275 235,275' fill='#9cfe00' stroke='#0c0a0c' stroke-width='2'/><polygon points='132,287 156,318 190,283' fill='#ff9e37' stroke='#0c0a0c' stroke-width='2'/><polygon points='53,216 90,221 99,206' fill='#2058ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='-3,223 50,216 3,220' fill='#0087f7' stroke='#0c0a0c' stroke-width='2'/><polygon points='-19,377 19,376 38,359' fill='#0008e9' stroke='#0c0a0c' stroke-width='2'/><polygon points='245,188 247,244 200,203' fill='#ffda3a' stroke='#0c0a0c' stroke-width='2'/><polygon points='56,83 90,68 64,68' fill='#11ff20' stroke='#0c0a0c' stroke-width='2'/><polygon points='57,204 42,187 38,228' fill='#1bffca' stroke='#0c0a0c' stroke-width='2'/><polygon points='172,246 118,287 173,271' fill='#ff2f8d' stroke='#0c0a0c' stroke-width='2'/><polygon points='35,118 43,94 69,143' fill='#2eff37' stroke='#0c0a0c' stroke-width='2'/><polygon points='130,343 105,326 123,351' fill='#ff0b48' stroke='#0c0a0c' stroke-width='2'/><polygon points='72,359 95,332 94,348' fill='#ff1f90' stroke='#0c0a0c' stroke-width='2'/><polygon points='169,296 160,334 142,284' fill='#fe2f76' stroke='#0c0a0c' stroke-width='2'/><polygon points='227,385 181,386 181,417' fill='#42ff92' stroke='#0c0a0c' stroke-width='2'/><polygon points='64,358 92,335 49,386' fill='#f60aff' stroke='#0c0a0c' stroke-width='2'/><polygon points='141,272 170,283 154,290' fill='#fec40e' stroke='#0c0a0c' stroke-width='2'/><polygon points='148,61 137,76 191,23' fill='#3a0cfe' stroke='#0c0a0c' stroke-width='2'/><polygon points='218,330 242,339 216,335' fill='#2bff61' stroke='#0c0a0c' stroke-width='2'/><polygon points='160,38 176,60 165,26' fill='#264bfe' stroke='#0c0a0c' stroke-width='2'/><polygon points='64,348 83,349 42,389' fill='#e91fff' stroke='#0c0a0c' stroke-width='2'/><polygon points='181,170 165,207 212,195' fill='#ff140b' stroke='#0c0a0c' stroke-width='2'/><polygon points='105,130 80,144 98,151' fill='#0ff4ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='152,348 136,309 135,298' fill='#ffcd30' stroke='#0c0a0c' stroke-width='2'/><polygon points='50,96 77,96 62,55' fill='#30f900' stroke='#0c0a0c' stroke-width='2'/><polygon points='138,222 177,207 179,265' fill='#ff0d11' stroke='#0c0a0c' stroke-width='2'/><polygon points='175,277 178,231 190,244' fill='#ff304d' stroke='#0c0a0c' stroke-width='2'/><polygon points='12,323 2,321 -20,326' fill='#19ffd2' stroke='#0c0a0c' stroke-width='2'/><polygon points='198,218 220,162 214,195' fill='#ff0bb3' stroke='#0c0a0c' stroke-width='2'/><polygon points='73,62 58,58 83,8' fill='#23ff33' stroke='#0c0a0c' stroke-width='2'/><polygon points='294,290 299,330 303,296' fill='#17fed4' stroke='#0c0a0c' stroke-width='2'/><polygon points='4,-2 10,18 46,20' fill='#ffcb28' stroke='#0c0a0c' stroke-width='2'/><polygon points='109,188 70,222 106,186' fill='#1c6afe' stroke='#0c0a0c' stroke-width='2'/><polygon points='145,74 198,70 176,73' fill='#3b00f6' stroke='#0c0a0c' stroke-width='2'/><polygon points='89,44 99,70 91,38' fill='#10ecff' stroke='#0c0a0c' stroke-width='2'/><polygon points='204,14 179,53 192,-6' fill='#6500f6' stroke='#0c0a0c' stroke-width='2'/><polygon points='161,115 202,130 206,143' fill='#ff0567' stroke='#0c0a0c' stroke-width='2'/><polygon points='96,120 64,84 87,144' fill='#00e5a2' stroke='#0c0a0c' stroke-width='2'/><polygon points='-13,7 -21,49 36,18' fill='#fbff17' stroke='#0c0a0c' stroke-width='2'/><polygon points='271,354 228,393 271,357' fill='#3dff99' stroke='#0c0a0c' stroke-width='2'/><polygon points='23,176 64,142 51,180' fill='#1effb0' stroke='#0c0a0c' stroke-width='2'/><polygon points='271,134 296,151 261,130' fill='#c2ff24' stroke='#0c0a0c' stroke-width='2'/><polygon points='212,139 228,130 211,180' fill='#ef0e00' stroke='#0c0a0c' stroke-width='2'/><polygon points='81,380 96,351 98,370' fill='#d00cff' stroke='#0c0a0c' stroke-width='2'/><polygon points='53,141 26,141 -7,178' fill='#20ea00' stroke='#0c0a0c' stroke-width='2'/><polygon points='52,238 27,302 27,275' fill='#3691fe' stroke='#0c0a0c' stroke-width='2'/><polygon points='184,310 159,303 203,305' fill='#ffa049' stroke='#0c0a0c' stroke-width='2'/><polygon points='32,373 41,398 68,385' fill='#ff3fd9' stroke='#0c0a0c' stroke-width='2'/><polygon points='100,227 127,260 125,233' fill='#ac15ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='208,31 189,36 234,27' fill='#da24ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='98,136 60,119 45,124' fill='#30dbff' stroke='#0c0a0c' stroke-width='2'/><polygon points='270,444 265,409 293,442' fill='#1740ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='266,200 218,200 211,143' fill='#ff9104' stroke='#0c0a0c' stroke-width='2'/><polygon points='125,285 141,264 145,285' fill='#ff0d03' stroke='#0c0a0c' stroke-width='2'/><polygon points='25,97 7,144 45,158' fill='#3fff80' stroke='#0c0a0c' stroke-width='2'/><polygon points='99,65 114,71 102,92' fill='#15ffba' stroke='#0c0a0c' stroke-width='2'/><polygon points='252,321 287,306 241,341' fill='#00f6b7' stroke='#0c0a0c' stroke-width='2'/><polygon points='33,83 48,105 48,54' fill='#e6c500' stroke='#0c0a0c' stroke-width='2'/><polygon points='99,145 102,129 113,163' fill='#0111ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='22,192 41,201 -4,156' fill='#37ff76' stroke='#0c0a0c' stroke-width='2'/><polygon points='156,334 130,316 162,376' fill='#ffef16' stroke='#0c0a0c' stroke-width='2'/><polygon points='221,397 194,391 177,368' fill='#4bff58' stroke='#0c0a0c' stroke-width='2'/><polygon points='154,168 185,168 195,148' fill='#d51bff' stroke='#0c0a0c' stroke-width='2'/><polygon points='146,387 131,326 129,361' fill='#ff0b03' stroke='#0c0a0c' stroke-width='2'/><polygon points='186,394 204,384 240,414' fill='#00f937' stroke='#0c0a0c' stroke-width='2'/><polygon points='268,98 264,60 307,106' fill='#fe280e' stroke='#0c0a0c' stroke-width='2'/><polygon points='68,88 56,37 64,27' fill='#32ff69' stroke='#0c0a0c' stroke-width='2'/><polygon points='273,231 237,296 222,249' fill='#56ff01' stroke='#0c0a0c' stroke-width='2'/><polygon points='146,51 140,47 142,53' fill='#2875ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='60,1 22,45 68,-8' fill='#88ff1d' stroke='#0c0a0c' stroke-width='2'/><polygon points='107,78 100,20 91,20' fill='#43ffb4' stroke='#0c0a0c' stroke-width='2'/><polygon points='53,114 56,63 13,111' fill='#caff2e' stroke='#0c0a0c' stroke-width='2'/><polygon points='83,26 113,14 92,12' fill='#30ff1d' stroke='#0c0a0c' stroke-width='2'/><polygon points='256,114 274,62 281,107' fill='#ff017a' stroke='#0c0a0c' stroke-width='2'/><polygon points='93,16 86,-4 28,47' fill='#7dff4b' stroke='#0c0a0c' stroke-width='2'/><polygon points='224,193 208,217 182,227' fill='#fe3c1a' stroke='#0c0a0c' stroke-width='2'/><polygon points='102,140 145,163 137,156' fill='#4abbfe' stroke='#0c0a0c' stroke-width='2'/><polygon points='81,68 70,62 66,83' fill='#17ff2c' stroke='#0c0a0c' stroke-width='2'/><polygon points='193,369 155,375 130,362' fill='#d7ff35' stroke='#0c0a0c' stroke-width='2'/><polygon points='10,392 9,339 21,385' fill='#3e56ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='200,152 207,143 224,177' fill='#f40020' stroke='#0c0a0c' stroke-width='2'/><polygon points='74,131 38,144 51,124' fill='#44ffef' stroke='#0c0a0c' stroke-width='2'/><polygon points='183,333 188,306 173,284' fill='#ffae0d' stroke='#0c0a0c' stroke-width='2'/><polygon points='128,353 165,381 114,342' fill='#e66700' stroke='#0c0a0c' stroke-width='2'/><polygon points='234,70 251,73 258,88' fill='#ef0046' stroke='#0c0a0c' stroke-width='2'/><polygon points='265,286 311,324 264,257' fill='#11ffc5' stroke='#0c0a0c' stroke-width='2'/><polygon points='257,342 274,373 248,340' fill='#27fe87' stroke='#0c0a0c' stroke-width='2'/><polygon points='10,398 -20,375 6,417' fill='#2203fe' stroke='#0c0a0c' stroke-width='2'/><polygon points='297,258 281,305 270,280' fill='#0affca' stroke='#0c0a0c' stroke-width='2'/><polygon points='255,398 210,352 226,369' fill='#3fff5a' stroke='#0c0a0c' stroke-width='2'/><polygon points='95,320 93,339 45,324' fill='#6019ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='138,327 109,350 93,341' fill='#ff2d75' stroke='#0c0a0c' stroke-width='2'/><polygon points='83,43 106,29 116,27' fill='#24ffb7' stroke='#0c0a0c' stroke-width='2'/><polygon points='46,318 59,324 49,285' fill='#9b3eff' stroke='#0c0a0c' stroke-width='2'/><polygon points='131,270 160,224 169,276' fill='#ff4cd6' stroke='#0c0a0c' stroke-width='2'/><polygon points='160,64 161,81 118,77' fill='#171afe' stroke='#0c0a0c' stroke-width='2'/><polygon points='158,362 167,385 142,335' fill='#e5fe1e' stroke='#0c0a0c' stroke-width='2'/><polygon points='117,378 124,398 108,361' fill='#ff2beb' stroke='#0c0a0c' stroke-width='2'/><polygon points='219,152 204,161 225,139' fill='#ff1f8d' stroke='#0c0a0c' stroke-width='2'/><polygon points='74,297 75,298 101,278' fill='#9317ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='38,185 63,241 86,213' fill='#00b5ec' stroke='#0c0a0c' stroke-width='2'/><polygon points='113,106 113,130 78,116' fill='#008ff8' stroke='#0c0a0c' stroke-width='2'/><polygon points='151,196 204,234 187,242' fill='#ff2ed7' stroke='#0c0a0c' stroke-width='2'/><polygon points='222,127 213,112 202,106' fill='#ff1aca' stroke='#0c0a0c' stroke-width='2'/><polygon points='128,366 124,361 132,349' fill='#fe2231' stroke='#0c0a0c' stroke-width='2'/><polygon points='94,29 97,37 117,50' fill='#30ffe1' stroke='#0c0a0c' stroke-width='2'/><polygon points='116,35 140,-2 89,51' fill='#17ffad' stroke='#0c0a0c' stroke-width='2'/><polygon points='225,74 229,40 197,71' fill='#f3008b' stroke='#0c0a0c' stroke-width='2'/><polygon points='22,27 -1,68 10,19' fill='#e58500' stroke='#0c0a0c' stroke-width='2'/><polygon points='62,262 86,282 117,266' fill='#ea0eff' stroke='#0c0a0c' stroke-width='2'/><polygon points='253,175 223,184 262,176' fill='#ff7a10' stroke='#0c0a0c' stroke-width='2'/><polygon points='34,136 35,118 -4,100' fill='#3ff900' stroke='#0c0a0c' stroke-width='2'/><polygon points='189,118 182,127 172,106' fill='#5100eb' stroke='#0c0a0c' stroke-width='2'/><polygon points='211,239 244,218 234,185' fill='#a1f600' stroke='#0c0a0c' stroke-width='2'/><polygon points='84,420 108,403 139,414' fill='#ff1628' stroke='#0c0a0c' stroke-width='2'/><polygon points='27,325 -29,309 -12,296' fill='#05ffd0' stroke='#0c0a0c' stroke-width='2'/><polygon points='12,294 9,294 19,234' fill='#1c69ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='240,185 243,214 262,180' fill='#ff722b' stroke='#0c0a0c' stroke-width='2'/><polygon points='292,181 270,175 285,145' fill='#e1ff31' stroke='#0c0a0c' stroke-width='2'/><polygon points='61,189 88,215 109,197' fill='#08c1ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='23,108 -0,79 -10,79' fill='#a3ff00' stroke='#0c0a0c' stroke-width='2'/><polygon points='254,233 234,253 282,228' fill='#1dff02' stroke='#0c0a0c' stroke-width='2'/><polygon points='45,103 76,111 39,114' fill='#0dff4a' stroke='#0c0a0c' stroke-width='2'/><polygon points='131,175 161,196 179,161' fill='#ff38d4' stroke='#0c0a0c' stroke-width='2'/><polygon points='189,430 241,386 220,442' fill='#3dff63' stroke='#0c0a0c' stroke-width='2'/><polygon points='248,163 294,177 259,179' fill='#52ff00' stroke='#0c0a0c' stroke-width='2'/><polygon points='-7,391 38,384 -23,425' fill='#0025fc' stroke='#0c0a0c' stroke-width='2'/><polygon points='309,85 268,77 284,100' fill='#ff8a1a' stroke='#0c0a0c' stroke-width='2'/><polygon points='119,369 111,323 72,332' fill='#fa49fe' stroke='#0c0a0c' stroke-width='2'/><polygon points='276,358 267,354 299,368' fill='#46f2ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='47,399 33,415 53,377' fill='#fe23cd' stroke='#0c0a0c' stroke-width='2'/><polygon points='80,20 101,42 53,40' fill='#5cff06' stroke='#0c0a0c' stroke-width='2'/><polygon points='152,157 162,190 159,189' fill='#e600f1' stroke='#0c0a0c' stroke-width='2'/><polygon points='50,348 52,380 43,347' fill='#6800e6' stroke='#0c0a0c' stroke-width='2'/><polygon points='163,198 162,216 142,234' fill='#ee3efe' stroke='#0c0a0c' stroke-width='2'/><polygon points='36,305 55,357 76,360' fill='#c700ea' stroke='#0c0a0c' stroke-width='2'/><polygon points='131,42 130,65 148,57' fill='#1eecff' stroke='#0c0a0c' stroke-width='2'/><polygon points='-4,346 47,359 35,342' fill='#2f3aff' stroke='#0c0a0c' stroke-width='2'/><polygon points='41,195 25,231 19,233' fill='#00e681' stroke='#0c0a0c' stroke-width='2'/><polygon points='89,206 63,200 81,222' fill='#2aa4ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='61,331 26,288 18,333' fill='#0e39ff' stroke='#0c0a0c' stroke-width='2'/><polygon points='144,282 174,312 142,264' fill='#ff9130' stroke='#0c0a0c' stroke-width='2'/><polygon points='209,165 159,143 168,177' fill='#fe47e6' stroke='#0c0a0c' stroke-width='2'/><polygon points='206,199 203,192 197,192' fill='#f92300' stroke='#0c0a0c' stroke-width='2'/><path d='M-260 420L-40 0h14L-246 420Z' fill='#ff1919' opacity='.55'/><path d='M-212 420L8 0h14L-198 420Z' fill='#ff8c19' opacity='.55'/><path d='M-164 420L56 0h14L-150 420Z' fill='#feff19' opacity='.55'/><path d='M-116 420L104 0h14L-102 420Z' fill='#8cff19' opacity='.55'/><path d='M-68 420L152 0h14L-54 420Z' fill='#19ff19' opacity='.55'/><path d='M-20 420L200 0h14L-6 420Z' fill='#19ff8c' opacity='.55'/><path d='M28 420L248 0h14L42 420Z' fill='#19feff' opacity='.55'/><path d='M76 420L296 0h14L90 420Z' fill='#198cff' opacity='.55'/><path d='M124 420L344 0h14L138 420Z' fill='#1919ff' opacity='.55'/><path d='M172 420L392 0h14L186 420Z' fill='#8c19ff' opacity='.55'/><path d='M220 420L440 0h14L234 420Z' fill='#ff19fe' opacity='.55'/><path d='M268 420L488 0h14L282 420Z' fill='#ff198c' opacity='.55'/><defs><clipPath id='b'><path d='M262 28 C262 130 222 226 150 298 L112 260 C180 210 224 130 262 28Z'/></clipPath></defs><path d='M262 28 C262 130 222 226 150 298 L112 260 C180 210 224 130 262 28Z' fill='none' stroke='#000' stroke-width='18'/><g clip-path='url(#b)'><rect width='300' height='420' fill='#fff'/><polygon points='252,81 233,101 245,88' fill='#f3007e' stroke='#0c0a0c' stroke-width='1'/><polygon points='169,165 180,205 193,185' fill='#ff298f' stroke='#0c0a0c' stroke-width='1'/><polygon points='212,205 238,184 253,199' fill='#ffb226' stroke='#0c0a0c' stroke-width='1'/><polygon points='218,160 191,136 202,152' fill='#ff0968' stroke='#0c0a0c' stroke-width='1'/><polygon points='83,9 119,35 88,42' fill='#00eb6c' stroke='#0c0a0c' stroke-width='1'/><polygon points='254,65 217,71 247,101' fill='#f40081' stroke='#0c0a0c' stroke-width='1'/><polygon points='150,238 191,239 183,223' fill='#ff1501' stroke='#0c0a0c' stroke-width='1'/><polygon points='135,70 131,67 147,74' fill='#2c4fff' stroke='#0c0a0c' stroke-width='1'/><polygon points='231,25 240,41 263,44' fill='#ff2d80' stroke='#0c0a0c' stroke-width='1'/><polygon points='174,179 154,155 167,148' fill='#e500b7' stroke='#0c0a0c' stroke-width='1'/><polygon points='194,160 209,180 230,160' fill='#fe5740' stroke='#0c0a0c' stroke-width='1'/><polygon points='145,277 142,246 113,260' fill='#d633ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='190,241 219,260 191,254' fill='#ff7e28' stroke='#0c0a0c' stroke-width='1'/><polygon points='213,120 201,88 172,112' fill='#ff29f0' stroke='#0c0a0c' stroke-width='1'/><polygon points='138,215 141,219 144,235' fill='#f0008e' stroke='#0c0a0c' stroke-width='1'/><polygon points='205,289 215,260 212,291' fill='#ffde06' stroke='#0c0a0c' stroke-width='1'/><polygon points='207,43 228,71 204,68' fill='#971bff' stroke='#0c0a0c' stroke-width='1'/><polygon points='141,274 106,277 102,264' fill='#eb00ca' stroke='#0c0a0c' stroke-width='1'/><polygon points='178,259 188,261 192,263' fill='#ff497d' stroke='#0c0a0c' stroke-width='1'/><polygon points='126,71 114,110 117,83' fill='#3ab0fe' stroke='#0c0a0c' stroke-width='1'/><polygon points='189,191 224,220 173,180' fill='#ff377a' stroke='#0c0a0c' stroke-width='1'/><polygon points='148,50 159,65 155,84' fill='#36efff' stroke='#0c0a0c' stroke-width='1'/><polygon points='147,93 174,72 188,66' fill='#2a00ee' stroke='#0c0a0c' stroke-width='1'/><polygon points='160,250 146,275 148,288' fill='#ff3fa9' stroke='#0c0a0c' stroke-width='1'/><polygon points='198,228 189,257 181,230' fill='#fee940' stroke='#0c0a0c' stroke-width='1'/><polygon points='248,274 256,257 242,230' fill='#effe00' stroke='#0c0a0c' stroke-width='1'/><polygon points='203,58 191,74 164,74' fill='#8b01ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='142,260 117,249 101,230' fill='#d332ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='91,304 101,297 132,304' fill='#ff2def' stroke='#0c0a0c' stroke-width='1'/><polygon points='129,273 154,230 173,244' fill='#ff00e2' stroke='#0c0a0c' stroke-width='1'/><polygon points='116,124 111,117 121,110' fill='#00fef7' stroke='#0c0a0c' stroke-width='1'/><polygon points='111,186 117,177 129,180' fill='#0012fe' stroke='#0c0a0c' stroke-width='1'/><polygon points='226,104 211,104 223,103' fill='#ff33dd' stroke='#0c0a0c' stroke-width='1'/><polygon points='217,79 214,83 237,90' fill='#f4009a' stroke='#0c0a0c' stroke-width='1'/><polygon points='242,170 203,220 213,206' fill='#ff770f' stroke='#0c0a0c' stroke-width='1'/><polygon points='200,179 190,167 186,183' fill='#ff409f' stroke='#0c0a0c' stroke-width='1'/><polygon points='119,278 112,270 100,308' fill='#ff3eb5' stroke='#0c0a0c' stroke-width='1'/><polygon points='121,50 139,40 140,55' fill='#36ffe1' stroke='#0c0a0c' stroke-width='1'/><polygon points='96,162 111,187 118,179' fill='#9e36ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='150,17 106,5 137,5' fill='#2bffad' stroke='#0c0a0c' stroke-width='1'/><polygon points='183,218 167,210 150,210' fill='#ff22ad' stroke='#0c0a0c' stroke-width='1'/><polygon points='168,242 208,206 171,256' fill='#ff398e' stroke='#0c0a0c' stroke-width='1'/><polygon points='206,14 217,29 221,60' fill='#140fff' stroke='#0c0a0c' stroke-width='1'/><polygon points='105,210 106,251 113,223' fill='#cf1efe' stroke='#0c0a0c' stroke-width='1'/><polygon points='162,284 189,272 153,303' fill='#ff5041' stroke='#0c0a0c' stroke-width='1'/><polygon points='231,104 259,121 232,108' fill='#fe3f6a' stroke='#0c0a0c' stroke-width='1'/><polygon points='129,176 122,170 106,192' fill='#a020ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='127,258 149,293 147,255' fill='#f51100' stroke='#0c0a0c' stroke-width='1'/><polygon points='174,310 136,315 153,271' fill='#ff9245' stroke='#0c0a0c' stroke-width='1'/><polygon points='129,138 98,162 105,173' fill='#3e42ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='230,79 219,78 210,59' fill='#ff0b7a' stroke='#0c0a0c' stroke-width='1'/><polygon points='119,303 110,275 109,311' fill='#ff43f0' stroke='#0c0a0c' stroke-width='1'/><polygon points='135,268 132,253 153,264' fill='#fb0036' stroke='#0c0a0c' stroke-width='1'/><polygon points='173,88 148,129 157,97' fill='#9800f0' stroke='#0c0a0c' stroke-width='1'/><polygon points='120,43 112,14 139,3' fill='#2aff5f' stroke='#0c0a0c' stroke-width='1'/><polygon points='97,173 133,165 103,174' fill='#2700eb' stroke='#0c0a0c' stroke-width='1'/><polygon points='141,114 149,113 162,118' fill='#002eed' stroke='#0c0a0c' stroke-width='1'/><polygon points='141,76 119,104 146,94' fill='#07fffb' stroke='#0c0a0c' stroke-width='1'/><polygon points='178,77 172,105 191,89' fill='#aa25fe' stroke='#0c0a0c' stroke-width='1'/><polygon points='234,24 208,50 230,19' fill='#3313ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='154,129 162,139 176,114' fill='#ff14f1' stroke='#0c0a0c' stroke-width='1'/><polygon points='91,95 136,121 122,80' fill='#00f5fa' stroke='#0c0a0c' stroke-width='1'/><polygon points='139,198 160,207 180,193' fill='#ff02a5' stroke='#0c0a0c' stroke-width='1'/><polygon points='154,199 177,181 164,215' fill='#f9009a' stroke='#0c0a0c' stroke-width='1'/><polygon points='143,158 139,151 149,171' fill='#5522ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='175,275 163,286 132,314' fill='#ff8236' stroke='#0c0a0c' stroke-width='1'/><polygon points='211,303 216,313 227,284' fill='#ffd71e' stroke='#0c0a0c' stroke-width='1'/><polygon points='219,137 210,121 210,103' fill='#f2007b' stroke='#0c0a0c' stroke-width='1'/><polygon points='242,179 259,193 264,174' fill='#a4fe12' stroke='#0c0a0c' stroke-width='1'/><polygon points='180,224 164,225 150,214' fill='#f11200' stroke='#0c0a0c' stroke-width='1'/><polygon points='108,259 119,269 105,272' fill='#883cff' stroke='#0c0a0c' stroke-width='1'/><polygon points='142,208 146,200 143,212' fill='#fa00b6' stroke='#0c0a0c' stroke-width='1'/><polygon points='215,268 251,308 209,298' fill='#2eff01' stroke='#0c0a0c' stroke-width='1'/><polygon points='248,104 231,84 241,114' fill='#ea0078' stroke='#0c0a0c' stroke-width='1'/><polygon points='141,105 136,106 96,87' fill='#3d7dff' stroke='#0c0a0c' stroke-width='1'/><polygon points='280,263 290,246 244,240' fill='#9aff02' stroke='#0c0a0c' stroke-width='1'/><polygon points='187,76 193,98 205,120' fill='#9000fe' stroke='#0c0a0c' stroke-width='1'/><polygon points='120,289 129,255 134,272' fill='#ff0fd1' stroke='#0c0a0c' stroke-width='1'/><polygon points='215,92 238,102 209,97' fill='#ff0c62' stroke='#0c0a0c' stroke-width='1'/><polygon points='208,272 190,275 224,258' fill='#ee1b00' stroke='#0c0a0c' stroke-width='1'/><polygon points='240,263 231,243 234,289' fill='#ffed24' stroke='#0c0a0c' stroke-width='1'/><polygon points='237,188 257,224 264,197' fill='#e1ff39' stroke='#0c0a0c' stroke-width='1'/><polygon points='158,216 138,243 177,208' fill='#ff07d4' stroke='#0c0a0c' stroke-width='1'/><polygon points='119,229 138,217 154,222' fill='#f82aff' stroke='#0c0a0c' stroke-width='1'/><polygon points='192,85 171,72 175,61' fill='#1e64ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='278,41 279,62 241,33' fill='#ff4a5a' stroke='#0c0a0c' stroke-width='1'/><polygon points='239,198 254,201 226,201' fill='#fdff21' stroke='#0c0a0c' stroke-width='1'/><polygon points='109,69 123,80 112,55' fill='#2effd1' stroke='#0c0a0c' stroke-width='1'/><polygon points='244,273 281,251 234,256' fill='#07ff17' stroke='#0c0a0c' stroke-width='1'/><polygon points='236,228 230,267 231,271' fill='#cdff25' stroke='#0c0a0c' stroke-width='1'/><polygon points='227,161 270,164 246,192' fill='#ffe037' stroke='#0c0a0c' stroke-width='1'/><polygon points='158,147 162,164 181,140' fill='#ef009b' stroke='#0c0a0c' stroke-width='1'/><polygon points='164,9 188,20 183,24' fill='#3cadff' stroke='#0c0a0c' stroke-width='1'/><polygon points='154,190 157,141 144,188' fill='#ea0cff' stroke='#0c0a0c' stroke-width='1'/><polygon points='135,79 142,83 132,105' fill='#1bdeff' stroke='#0c0a0c' stroke-width='1'/><polygon points='208,102 231,84 190,96' fill='#ff18d4' stroke='#0c0a0c' stroke-width='1'/><polygon points='256,75 239,74 253,70' fill='#ff624b' stroke='#0c0a0c' stroke-width='1'/><polygon points='258,104 243,60 242,105' fill='#ff2c12' stroke='#0c0a0c' stroke-width='1'/><polygon points='142,277 138,271 107,251' fill='#c900f4' stroke='#0c0a0c' stroke-width='1'/><polygon points='139,54 181,50 155,31' fill='#3681ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='154,181 144,138 147,183' fill='#7326ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='129,75 120,100 117,109' fill='#0244fe' stroke='#0c0a0c' stroke-width='1'/><polygon points='234,236 233,244 239,220' fill='#f5ff2f' stroke='#0c0a0c' stroke-width='1'/><polygon points='169,274 182,276 162,280' fill='#ff1c30' stroke='#0c0a0c' stroke-width='1'/><polygon points='195,240 163,236 175,215' fill='#ff3ed0' stroke='#0c0a0c' stroke-width='1'/><polygon points='129,84 128,87 141,90' fill='#4545ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='268,137 270,120 242,138' fill='#ff950a' stroke='#0c0a0c' stroke-width='1'/><polygon points='228,60 238,19 223,53' fill='#6824fe' stroke='#0c0a0c' stroke-width='1'/><polygon points='108,70 150,86 148,106' fill='#3ce7ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='244,185 249,195 240,211' fill='#cdff00' stroke='#0c0a0c' stroke-width='1'/><polygon points='140,168 137,180 143,157' fill='#832aff' stroke='#0c0a0c' stroke-width='1'/><polygon points='152,78 171,57 160,45' fill='#1426ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='207,285 213,285 256,247' fill='#eff400' stroke='#0c0a0c' stroke-width='1'/><polygon points='279,248 247,246 247,223' fill='#b7ff2d' stroke='#0c0a0c' stroke-width='1'/><polygon points='157,192 152,173 157,175' fill='#f000e0' stroke='#0c0a0c' stroke-width='1'/><polygon points='126,49 135,38 153,47' fill='#00fcb3' stroke='#0c0a0c' stroke-width='1'/><polygon points='196,62 186,96 179,66' fill='#e200f9' stroke='#0c0a0c' stroke-width='1'/><polygon points='273,193 253,179 230,215' fill='#eda900' stroke='#0c0a0c' stroke-width='1'/><polygon points='263,192 271,158 247,178' fill='#f0fc00' stroke='#0c0a0c' stroke-width='1'/><polygon points='120,178 151,144 147,167' fill='#2512ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='246,134 261,156 238,122' fill='#e50600' stroke='#0c0a0c' stroke-width='1'/><polygon points='161,59 156,58 175,51' fill='#7447ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='202,296 209,310 222,299' fill='#63f300' stroke='#0c0a0c' stroke-width='1'/><polygon points='134,244 92,222 133,257' fill='#bd2bfe' stroke='#0c0a0c' stroke-width='1'/><polygon points='250,47 257,42 234,28' fill='#ae37ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='189,117 207,155 211,152' fill='#ff00b8' stroke='#0c0a0c' stroke-width='1'/><polygon points='156,94 131,110 137,120' fill='#3b3bff' stroke='#0c0a0c' stroke-width='1'/><polygon points='170,156 196,134 172,108' fill='#ff24e8' stroke='#0c0a0c' stroke-width='1'/><polygon points='169,78 158,55 171,67' fill='#005feb' stroke='#0c0a0c' stroke-width='1'/><polygon points='157,193 150,203 177,204' fill='#ff0318' stroke='#0c0a0c' stroke-width='1'/><polygon points='130,26 145,34 133,2' fill='#00b8fe' stroke='#0c0a0c' stroke-width='1'/><polygon points='144,77 130,56 114,73' fill='#004bf1' stroke='#0c0a0c' stroke-width='1'/><polygon points='152,212 166,242 152,221' fill='#ff1378' stroke='#0c0a0c' stroke-width='1'/><polygon points='226,278 189,280 188,315' fill='#daff17' stroke='#0c0a0c' stroke-width='1'/><polygon points='159,171 158,178 181,178' fill='#f700e2' stroke='#0c0a0c' stroke-width='1'/><polygon points='164,259 157,272 163,248' fill='#ee4500' stroke='#0c0a0c' stroke-width='1'/><polygon points='98,119 96,153 121,161' fill='#0048ed' stroke='#0c0a0c' stroke-width='1'/><polygon points='138,160 151,160 171,133' fill='#9414ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='129,9 120,38 146,19' fill='#34ff8d' stroke='#0c0a0c' stroke-width='1'/><polygon points='158,69 132,50 165,49' fill='#00bcf5' stroke='#0c0a0c' stroke-width='1'/><polygon points='121,253 112,254 118,263' fill='#fa1dff' stroke='#0c0a0c' stroke-width='1'/><polygon points='122,156 90,167 126,204' fill='#423eff' stroke='#0c0a0c' stroke-width='1'/><polygon points='218,114 220,97 232,78' fill='#ff1bb1' stroke='#0c0a0c' stroke-width='1'/><polygon points='185,213 194,193 211,238' fill='#ff2e10' stroke='#0c0a0c' stroke-width='1'/><polygon points='156,135 186,140 148,155' fill='#470aff' stroke='#0c0a0c' stroke-width='1'/><polygon points='185,226 220,224 191,250' fill='#ffde0a' stroke='#0c0a0c' stroke-width='1'/><polygon points='135,81 162,101 153,88' fill='#4347ff' stroke='#0c0a0c' stroke-width='1'/><polygon points='128,299 162,286 162,282' fill='#ff448f' stroke='#0c0a0c' stroke-width='1'/><polygon points='184,37 194,12 219,26' fill='#ca0bff' stroke='#0c0a0c' stroke-width='1'/><polygon points='148,160 134,126 133,126' fill='#001ce6' stroke='#0c0a0c' stroke-width='1'/></g><path d='M262 28 C262 130 222 226 150 298 L112 260 C180 210 224 130 262 28Z' fill='none' stroke='#fff' stroke-width='3'/><path d='M96 252L164 320L148 332L84 268Z' fill='#ffd400' stroke='#000' stroke-width='5'/><path d='M102 290L126 314L68 388L34 354Z' fill='#17151c' stroke='#000' stroke-width='5'/><path d='M94 300l22 22' stroke='#ff1919' stroke-width='6'/><path d='M82 312l22 22' stroke='#d1ff19' stroke-width='6'/><path d='M70 324l22 22' stroke='#19ff75' stroke-width='6'/><path d='M58 336l22 22' stroke='#1975ff' stroke-width='6'/><path d='M46 348l22 22' stroke='#d119ff' stroke-width='6'/><rect x='6' y='392' width='2' height='3' fill='#fffc65'/><rect x='227' y='215' width='2' height='3' fill='#6597ff'/><rect x='216' y='180' width='3' height='3' fill='#fc65ff'/><rect x='166' y='409' width='2' height='3' fill='#ffcf65'/><rect x='275' y='117' width='2' height='3' fill='#e165ff'/><rect x='150' y='26' width='6' height='3' fill='#c865ff'/><rect x='70' y='177' width='2' height='3' fill='#ff65de'/><rect x='261' y='15' width='3' height='3' fill='#65c7ff'/><rect x='45' y='414' width='2' height='3' fill='#65ffb0'/><rect x='149' y='150' width='6' height='3' fill='#65ffe6'/><rect x='183' y='246' width='2' height='3' fill='#74ff65'/><rect x='2' y='349' width='6' height='3' fill='#658bff'/><rect x='207' y='56' width='3' height='3' fill='#83ff65'/><rect x='208' y='138' width='3' height='3' fill='#6fff65'/><rect x='141' y='254' width='2' height='3' fill='#ff6592'/><rect x='47' y='292' width='2' height='3' fill='#7065ff'/><rect x='64' y='276' width='2' height='3' fill='#8765ff'/><rect x='55' y='18' width='6' height='3' fill='#c165ff'/><rect x='210' y='52' width='2' height='3' fill='#6587ff'/><rect x='108' y='281' width='3' height='3' fill='#65ffcd'/><rect x='273' y='273' width='3' height='3' fill='#ff6573'/><rect x='140' y='388' width='6' height='3' fill='#65ff7a'/><rect x='3' y='354' width='3' height='3' fill='#cf65ff'/><rect x='288' y='262' width='2' height='3' fill='#ff65f1'/><rect x='250' y='346' width='3' height='3' fill='#65ff94'/><rect x='243' y='208' width='6' height='3' fill='#ff65d2'/><rect x='247' y='351' width='2' height='3' fill='#ff65e5'/><rect x='54' y='239' width='3' height='3' fill='#f965ff'/><rect x='257' y='179' width='2' height='3' fill='#eb65ff'/><rect x='256' y='214' width='6' height='3' fill='#65ffac'/><rect x='132' y='228' width='6' height='3' fill='#ff8d65'/><rect x='134' y='127' width='2' height='3' fill='#65e1ff'/><rect x='28' y='359' width='2' height='3' fill='#f2ff65'/><rect x='255' y='321' width='3' height='3' fill='#ff65c6'/><rect x='238' y='140' width='3' height='3' fill='#65ff78'/><rect x='37' y='205' width='2' height='3' fill='#65ff68'/><rect x='171' y='249' width='2' height='3' fill='#65ff76'/><rect x='240' y='90' width='3' height='3' fill='#65ffb7'/><rect x='136' y='71' width='3' height='3' fill='#65fcff'/><rect x='38' y='302' width='2' height='3' fill='#de65ff'/><rect x='300' y='20' width='3' height='3' fill='#ffd565'/><rect x='247' y='0' width='2' height='3' fill='#6bff65'/><rect x='17' y='125' width='3' height='3' fill='#65ffbe'/><rect x='162' y='374' width='2' height='3' fill='#ff65de'/><rect x='295' y='303' width='3' height='3' fill='#ffe065'/><rect x='131' y='239' width='2' height='3' fill='#b6ff65'/><rect x='53' y='11' width='2' height='3' fill='#ff7065'/><rect x='48' y='258' width='2' height='3' fill='#6dff65'/><rect x='244' y='350' width='6' height='3' fill='#ffd665'/><rect x='83' y='13' width='3' height='3' fill='#c765ff'/><rect x='215' y='296' width='6' height='3' fill='#ff9f65'/><rect x='93' y='135' width='2' height='3' fill='#ff658e'/><rect x='237' y='199' width='6' height='3' fill='#c565ff'/><rect x='88' y='168' width='3' height='3' fill='#65ff8b'/><rect x='105' y='226' width='2' height='3' fill='#65ffef'/><rect x='194' y='116' width='2' height='3' fill='#ba65ff'/><rect x='239' y='238' width='6' height='3' fill='#ff6599'/><rect x='287' y='125' width='2' height='3' fill='#657aff'/><rect x='113' y='220' width='6' height='3' fill='#ff9b65'/><rect x='3' y='289' width='6' height='3' fill='#ff65b4'/><rect x='231' y='158' width='6' height='3' fill='#65ff88'/><rect x='125' y='257' width='3' height='3' fill='#65ffd2'/><rect x='122' y='42' width='3' height='3' fill='#eeff65'/><rect x='232' y='271' width='2' height='3' fill='#e765ff'/><rect x='160' y='91' width='3' height='3' fill='#ffd365'/><rect x='27' y='342' width='3' height='3' fill='#65baff'/><rect x='151' y='275' width='2' height='3' fill='#65ffe7'/><rect x='44' y='356' width='6' height='3' fill='#65ffbc'/><rect x='270' y='66' width='2' height='3' fill='#ff7965'/><rect x='183' y='115' width='6' height='3' fill='#ffd165'/><rect x='69' y='359' width='3' height='3' fill='#cd65ff'/><rect x='71' y='79' width='3' height='3' fill='#78ff65'/><rect x='33' y='350' width='6' height='3' fill='#65ffeb'/><rect x='250' y='418' width='3' height='3' fill='#65ff9a'/><rect x='143' y='261' width='2' height='3' fill='#b465ff'/><rect x='177' y='149' width='3' height='3' fill='#69ff65'/><rect x='43' y='18' width='6' height='3' fill='#b165ff'/><rect x='55' y='373' width='2' height='3' fill='#c765ff'/><rect x='84' y='361' width='3' height='3' fill='#f165ff'/><rect x='67' y='396' width='6' height='3' fill='#ffaa65'/><rect x='266' y='266' width='3' height='3' fill='#65ff8c'/><rect x='269' y='122' width='2' height='3' fill='#65ff82'/><rect x='265' y='7' width='3' height='3' fill='#ff6f65'/><rect x='119' y='299' width='6' height='3' fill='#65d2ff'/><rect x='66' y='304' width='3' height='3' fill='#ff6583'/><rect x='259' y='253' width='3' height='3' fill='#c3ff65'/><rect x='188' y='240' width='6' height='3' fill='#65edff'/><rect x='131' y='163' width='2' height='3' fill='#d1ff65'/><rect x='175' y='6' width='3' height='3' fill='#6592ff'/><rect x='104' y='104' width='2' height='3' fill='#65a0ff'/><rect x='281' y='154' width='3' height='3' fill='#ff659a'/><rect x='60' y='152' width='2' height='3' fill='#c9ff65'/><rect x='230' y='100' width='2' height='3' fill='#65ff96'/><rect x='286' y='294' width='6' height='3' fill='#c2ff65'/><rect x='104' y='121' width='2' height='3' fill='#65c2ff'/><rect x='24' y='142' width='2' height='3' fill='#ff65a6'/><rect x='266' y='160' width='6' height='3' fill='#bf65ff'/><rect x='242' y='250' width='3' height='3' fill='#ff6598'/><rect x='24' y='191' width='2' height='3' fill='#ff6f65'/><rect x='176' y='110' width='2' height='3' fill='#f565ff'/><rect x='265' y='328' width='2' height='3' fill='#78ff65'/><rect x='219' y='313' width='2' height='3' fill='#dfff65'/><rect x='142' y='177' width='3' height='3' fill='#9865ff'/><rect x='120' y='371' width='2' height='3' fill='#ffeb65'/><rect x='207' y='186' width='3' height='3' fill='#fff065'/><rect x='107' y='41' width='6' height='3' fill='#65ffae'/><rect x='58' y='355' width='6' height='3' fill='#6597ff'/><rect x='100' y='283' width='2' height='3' fill='#ff6f65'/><rect x='24' y='371' width='3' height='3' fill='#f265ff'/><rect x='248' y='369' width='6' height='3' fill='#6576ff'/><rect x='254' y='180' width='3' height='3' fill='#80ff65'/><rect x='252' y='79' width='2' height='3' fill='#65ffc4'/><rect x='42' y='366' width='3' height='3' fill='#a2ff65'/><rect x='278' y='310' width='3' height='3' fill='#ae65ff'/><rect x='32' y='394' width='2' height='3' fill='#65ffed'/><rect x='94' y='229' width='6' height='3' fill='#6575ff'/><rect x='28' y='48' width='2' height='3' fill='#65ff89'/><rect x='77' y='277' width='6' height='3' fill='#b465ff'/><rect x='204' y='212' width='2' height='3' fill='#ff6581'/><rect x='92' y='325' width='6' height='3' fill='#e065ff'/><rect x='60' y='173' width='3' height='3' fill='#6b65ff'/><rect x='272' y='273' width='6' height='3' fill='#ff6566'/><rect x='72' y='337' width='6' height='3' fill='#65ff8e'/><rect x='93' y='341' width='6' height='3' fill='#ff6582'/><rect x='100' y='375' width='3' height='3' fill='#ff7865'/><rect x='164' y='40' width='2' height='3' fill='#65ffe1'/><rect x='252' y='275' width='3' height='3' fill='#ff6585'/><rect x='88' y='57' width='2' height='3' fill='#ff65f2'/><rect x='35' y='139' width='2' height='3' fill='#72ff65'/><rect x='124' y='175' width='2' height='3' fill='#e365ff'/><rect x='19' y='138' width='6' height='3' fill='#fff165'/><rect x='190' y='406' width='3' height='3' fill='#fff065'/><rect x='2' y='186' width='3' height='3' fill='#65e7ff'/><rect x='8' y='393' width='6' height='3' fill='#6576ff'/><rect x='194' y='309' width='3' height='3' fill='#65ffd6'/><rect x='25' y='390' width='2' height='3' fill='#ff65df'/><rect x='239' y='69' width='3' height='3' fill='#c6ff65'/><rect x='194' y='154' width='6' height='3' fill='#65ff88'/><rect x='267' y='358' width='6' height='3' fill='#a4ff65'/><rect x='295' y='381' width='6' height='3' fill='#6865ff'/></svg></div>
 </main>
-
-<footer class="container site-footer">
-    <a href="mailto:aleksanderswigost@gmail.com">aleksanderswigost@gmail.com</a>
-    <a href="https://itzmrolas.eu/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-</footer>
-
 <script>
 (function () {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const reveals = document.querySelectorAll(".reveal");
-    if (!prefersReduced && "IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("in-view");
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.05 });
-        reveals.forEach((el) => observer.observe(el));
-    } else {
-        reveals.forEach((el) => el.classList.add("in-view"));
+    function syncPhoneMode() {
+        const isPhone = window.innerWidth <= 768 || /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent);
+        document.body.classList.toggle("phone-ui", isPhone);
     }
+
+    syncPhoneMode();
+    window.addEventListener("resize", syncPhoneMode);
+
+    document.body.classList.add("hero-ready");
 
     function copyTextFallback(text) {
         const ta = document.createElement("textarea");
@@ -420,7 +69,9 @@ button {
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
-        try { document.execCommand("copy"); } catch (err) {}
+        try {
+            document.execCommand("copy");
+        } catch (err) {}
         document.body.removeChild(ta);
     }
 
@@ -428,7 +79,9 @@ button {
         let timer;
         btn.addEventListener("click", (e) => {
             e.preventDefault();
-            const input = document.getElementById(btn.getAttribute("data-copy"));
+            e.stopPropagation();
+            const targetId = btn.getAttribute("data-copy");
+            const input = document.getElementById(targetId);
             if (!input) return;
 
             const value = input.value;
@@ -455,6 +108,5 @@ button {
     });
 })();
 </script>
-
 </body>
 </html>
