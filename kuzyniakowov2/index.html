@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuzyniakowo v2 | itzmrolas.eu</title>
+<link rel="icon" href="/image.png" type="image/png">
+<meta name="description" content="Kuzyniakowo v2 is a survival Minecraft server on the latest version. Join at kuzyniakowo.aternos.me.">
+<style>
+:root{color-scheme:dark;--bg:#12161d;--panel:#1b212b;--line:#2e3745;--text:#e4e8ee;--soft:#a3adbb;--link:#ffb45e;--grass:#6fae45;--dirt:#7a5436}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,sans-serif}
+main,footer{max-width:680px;margin:auto;padding:24px 20px}
+h1,h2{font-weight:400;line-height:1.2}
+h1{font-size:clamp(2.2rem,9vw,3.4rem);margin:32px 0 8px}
+h2{font-size:1.5rem;margin:44px 0 8px}
+p{margin:0 0 14px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.ip{background:var(--panel);border:1px solid var(--line);border-top:10px solid var(--grass);box-shadow:0 8px 0 var(--dirt);padding:20px 22px;margin:28px 0 36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.ip code{font-size:clamp(1.1rem,5vw,1.5rem);overflow-wrap:anywhere;user-select:all}
+button{font:inherit;background:var(--link);color:#1a1205;border:0;border-radius:6px;padding:10px 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Kuzyniakowo v2</h1>
+<p>The new Kuzyniakowo: a survival Minecraft server on the latest version of the game.</p>
+
+<div class="ip">
+<code id="ip">kuzyniakowo.aternos.me</code>
+<button type="button" id="copy" aria-live="polite">Copy IP</button>
+</div>
+
+<h2>How to join</h2>
+<ol>
+<li>Start Minecraft on the latest version.</li>
+<li>Open Multiplayer and choose Add Server.</li>
+<li>Paste <strong>kuzyniakowo.aternos.me</strong> as the server address, then join.</li>
+</ol>
+<p>The server is hosted on Aternos, so if it shows as offline, it may need to be started first.</p>
+
+<h2>The first Kuzyniakowo</h2>
+<p>The original server ran from August 16 to November 1. <a href="https://itzmrolas.eu/kuzyniakowo">See its page</a>.</p>
+</main>
+<footer>
+<a href="https://itzmrolas.eu/">Home</a> | <a href="https://me.itzmrolas.eu">Portfolio</a> | <a href="https://itzmrolas.eu/privacy">Privacy Policy</a>
+</footer>
+<script>
+const btn=document.getElementById('copy');
+btn.onclick=async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('ip').textContent);btn.textContent='Copied'}
+  catch{btn.textContent='Select the IP to copy'}
+  setTimeout(()=>btn.textContent='Copy IP',2000);
+};
+</script>
+</body>
+</html>
